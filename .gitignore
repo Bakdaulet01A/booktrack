@@ -1,0 +1,56 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+*.g.dart.tmp
+
+# Android
+android/.gradle/
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/app/debug
+android/app/profile
+android/app/release
+*.iml
+GeneratedPluginRegistrant.java
+
+# iOS / macOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/ephemeral/
+**/xcuserdata/
+macos/Flutter/ephemeral/
+
+# Signing keys and local secrets
+key.properties
+android/key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*
+env/*.local.json
+secrets/
+
+# Release by-products (symbols are archived in GitHub Releases, not in git)
+symbols/
+release_archive/
+*.apk
+*.aab
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
