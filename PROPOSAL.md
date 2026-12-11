@@ -31,10 +31,11 @@ A university student who reads for study and for pleasure **finds a book in the 
 ## Data
 
 - **Catalogue (public, read-only):** Open Library — `GET /search.json?q=&page=&limit=&fields=…` (server paging, `numFound`), `GET /works/{id}.json` (detail, 404 for unknown ids), covers from `covers.openlibrary.org/b/id/{cover_i}-M.jpg`. No key required.
-- **Collection (CRUD):** MockAPI.io resource `entries` — `GET/POST /entries`, `GET/PUT/DELETE /entries/{id}`; base URL recorded in `TEAM.md` and `env/*.json`.
+- **Collection (CRUD):** MockAPI.io resource `entries` at `https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/entries` — `GET/POST /entries`, `GET/PUT/DELETE /entries/{id}` (404 for a missing id). The free MockAPI project is shared with Lab 2 (`trips`); the two resources are independent.
 - **Auth:** DummyJSON — `POST /auth/login` (accessToken), `GET /auth/me` (401 with a bad/expired token).
 - **Model 1 — `Book`** (catalogue): `workKey`, `title`, `authors: List<String>` (nested array), `coverId?`, `firstPublishYear?`, `pageCount?`, `description?` (string **or** nested `{type, value}` object), `subjects: List<String>` (may be missing).
 - **Model 2 — `LibraryEntry`** (collection): `id`, `workKey`, `title`, `author?`, `coverId?`, `status` (`want` / `reading` / `finished`), `currentPage`, `totalPages?`, `rating?` (1–5), `notes?`, `startedAt?`, `finishedAt?`, `updatedAt`.
+- **API checks:** 12 Postman requests on 2026-12-11 — `docs/api-tests.md`.
 - **Join (F5):** `LibraryEntry` + its `Book` (cover, subjects, page count) on My Library and Statistics, done in a model, with a test.
 
 ## Storage and device

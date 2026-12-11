@@ -6,8 +6,17 @@ Nothing is built before `PROPOSAL.md` is approved. Order follows the brief: fake
 - [x] `PROPOSAL.md`, `TEAM.md` (preliminary), `docs/requirements.md`, this plan.
 - [ ] Instructor approval; partner assigned → owners in `TEAM.md`.
 - [ ] Separate GitHub repository for the pair.
-- [ ] MockAPI project with resource `entries`; base URL → `TEAM.md`.
-- [ ] Postman screenshots of both APIs in `docs/postman/` (Open Library search/detail/404, MockAPI GET/POST/PUT/DELETE/404, DummyJSON login 200/400 and `/auth/me` 401).
+- [x] MockAPI resource `entries` (`https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/entries`, project shared with Lab 2 `trips`); base URL in `TEAM.md`.
+- [x] Postman screenshots in `docs/postman/` — 12 checks, see `docs/api-tests.md` (screenshot 11 to be added after the tokens are masked).
+- [ ] Optional extra checks: DummyJSON login 400 (wrong password), `/auth/me` with an expired token, MockAPI `?page=&limit=`.
+
+## Lessons from the API checks (apply in Step 1–3)
+- MockAPI 404 body is the JSON string `"Not found"`, not an object — map by status first.
+- MockAPI seed row (id 1) has generated values (`status: "status 1"`, `rating: 87`) — unknown status must not crash; delete or fix the row.
+- `coverId: 0` means no cover — send `null` instead.
+- `works/{id}.json` gives only author keys, not names — take names from the search result / the entry.
+- Open Library 404 body `{"error":"notfound"}` was shown as Text — do not rely on the content type.
+- `numFound` changed between two pages (4095 → 4096) — stop paging when a page returns fewer than `limit` docs.
 
 ## Step 1 — Skeleton (week 13)
 - `flutter create` with `kz.bakdaulet.booktrack` (proposed).
@@ -39,4 +48,4 @@ Nothing is built before `PROPOSAL.md` is approved. Order follows the brief: fake
 ## Open questions for the instructor / user
 1. Partner — not assigned yet; R1–R3 and the 35 % rule depend on it.
 2. A real Android phone for F17/R43 (Lab 2 had none).
-3. Repository: a new GitHub repository for the pair (this folder is currently inside the `hello` repo).
+3. Repository: a GitHub repository for the pair (the local repository in this folder exists since 2026-12-11; no remote yet).

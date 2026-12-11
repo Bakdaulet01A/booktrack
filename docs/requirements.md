@@ -65,7 +65,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F5 | One screen joins both resources in a model, with a test | Statistics / My Library: entry + `Book` subjects/cover | OK: join by `workKey` | Planned |
 | F6 | Two screens change at 600 px (`LayoutBuilder`); dark mode; largest font usable | Explore (grid), My Library (two-pane) | — | Planned |
 | F7 | Confirm destructive actions; disable long actions; four states everywhere; forms validate and survive keyboard | delete entry, sign out | — | Planned |
-| F8 | Public API + CRUD backend, base URL in `TEAM.md`; only `http` | Open Library + MockAPI | OK | Planned |
+| F8 | Public API + CRUD backend, base URL in `TEAM.md`; only `http` | Open Library + MockAPI `https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/entries` (in `TEAM.md`) | OK — checked in Postman | Planned |
 | F9 | Catalogue offline from file cache with stale banner; honest offline collection view; retry restores both | file cache | OK | Planned |
 | F10 | Each `ApiException` → specific message (401, 404, 5xx, offline, bad response) | `ErrorView` switch | 401: DummyJSON real, MockAPI via fake; 404: Open Library and MockAPI real; 5xx: fake | Planned |
 | F11 | Runs end to end with `USE_FAKES=true`; deterministic fakes for every screen | `Fake…Repository` per resource | — | Planned |
@@ -76,6 +76,10 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F16 | Own applicationId, icon, splash, name; signed; obfuscated; symbols per version; 14-box checklist | — | — | Planned |
 | F17 | Installed on a real phone over mobile data; About shows version/mode/env/host; `docs/screenshot_about_release.png` | — | — | Planned (needs an Android phone) |
 | F18 | README for a stranger + 2-minute screen recording | — | — | Planned |
+
+## API checks in Postman (2026-12-11)
+
+12 requests by the user, results in `docs/api-tests.md`. These are evidence for the proposal deliverable only; no requirement above changes status until the app implements it.
 
 ## API fit summary (checked 2026-12-11 with curl)
 

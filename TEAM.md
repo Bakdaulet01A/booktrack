@@ -28,8 +28,10 @@ Rule: each feature has exactly one owner; every pull request is reviewed by the 
 | Purpose | Service | Base URL |
 |---|---|---|
 | Catalogue (public) | Open Library | `https://openlibrary.org` (covers: `https://covers.openlibrary.org`) |
-| Collection (CRUD) | MockAPI.io | _TBD — created after approval_ |
+| Collection (CRUD) | MockAPI.io, resource `entries` | `https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1` → `https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/entries` |
 | Auth | DummyJSON | `https://dummyjson.com` |
+
+The MockAPI project is shared with Lab 2 (resource `trips`); BookTrack uses only `entries`. Checked in Postman on 2026-12-11 — see `docs/api-tests.md`.
 
 ## Workflow
 
