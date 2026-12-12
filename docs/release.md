@@ -31,7 +31,40 @@ Steps (done by the developer, not by tools):
 - `git grep` over all commits: no JWT (`eyJ…`), no filled `storePassword`, no private key block.
 - Postman screenshots: tokens in #11 are masked; #13–#16 show no tokens.
 
+## v1.0.0 build (2026-12-12)
+
+`flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbols/1.0.0+2 --dart-define-from-file=env/prod.json`, then `bash tool/archive_release.sh 1.0.0+2`.
+
+| APK | versionCode | SHA-256 of the file |
+|---|---|---|
+| `booktrack-v1.0.0-armeabi-v7a-release.apk` | 1002 | `46c279ad61a4543bc6eb11e1d307770456d38abffa1f6bbf582842e95cf5d0f6` |
+| `booktrack-v1.0.0-arm64-v8a-release.apk` | 2002 | `21b01ffe647448540c60fab7d844ccfd52b560c74f7a120cfe1a1bda8aa3a89d` |
+| `booktrack-v1.0.0-x86_64-release.apk` | 4002 | `1cc27e98200f40de6177e60f4275f0d8f87b3858a92fddcb3b52e577b8a16548` |
+
+Symbol hashes: `release_archive/v1.0.0/SHA256SUMS`.
+
+- `--split-per-abi` adds 1000 × ABI number to the build number 2 (Flutter's rule), hence 1002 / 2002 / 4002. versionName `1.0.0`, applicationId `com.bakdaulet.booktrack`, label `BookTrack` (`aapt2 dump badging`).
+- `apksigner verify --print-certs`: all three APKs verify (v2 scheme); signer certificate SHA-256 `a93941cf5f06d02edcc1f845f2e8e9d85015c8bf0ef22399d8c37092960b55be`, the same as `keytool -list` of `booktrack-upload.jks` alias `booktrack`; DN `CN=Absatarov Bakdaulet, L=Almaty, ST=Kazakhstan, C=KZ` — not the Android debug certificate.
+- Archive (ignored by git): `release_archive/v1.0.0/` (`apk/`, `symbols/` for arm, arm64, x64, `SHA256SUMS`) and `release_archive/booktrack-v1.0.0.zip`, read-only. `tool/archive_release.sh` refuses to run when the version folder exists, so later builds cannot overwrite it. Keep a copy of the archive outside this folder as well.
+- Note: `apksigner` needs `JAVA_HOME`, for example `C:/Program Files/Android/Android Studio/jbr`.
+
+## Release checklist v1.0.0 (14 boxes)
+
+- [x] 1. Version `1.0.0+2` in `pubspec.yaml`.
+- [x] 2. `CHANGELOG.md` entry for 1.0.0.
+- [x] 3. `flutter analyze`: No issues found.
+- [x] 4. `dart format .`: 0 changed.
+- [x] 5. `bash tool/check_layers.sh`: empty.
+- [x] 6. `flutter test`: 117 passed, offline, under 15 s (runner 00:07–00:08, 11.3–12.6 s wall, no Gradle running).
+- [x] 7. Own icon, adaptive icon, splash (Android 12 included), display name BookTrack — built into the APK.
+- [x] 8. Release built with `env/prod.json`, `--obfuscate`, `--split-debug-info`, `--split-per-abi`.
+- [x] 9. Signed with BookTrack's own keystore; `apksigner` verifies; certificate matches the keystore; not debug-signed.
+- [x] 10. applicationId, versionName, versionCode checked with `aapt2`.
+- [x] 11. APKs and debug symbols archived read-only with `SHA256SUMS`.
+- [x] 12. No secrets in git: `key.properties` and `*.jks` ignored, history scanned.
+- [ ] 13. Installed on a real Android phone over mobile data; About screenshot `docs/screenshot_about_release.png` (F17) — not done.
+- [ ] 14. Tag `v1.0.0`, push, GitHub Release with the arm64 APK and the changelog — not done.
+
 ## Not done yet
 
-- Keystore creation and the signed release build (needs the developer's passwords).
-- Release notes, tag `v1.0.0`, GitHub Release and push — not started.
+- Checklist boxes 13 and 14.

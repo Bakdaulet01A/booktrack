@@ -2,11 +2,11 @@
 
 Status legend: **Done** — in code and checked (tests, analyzer); **Partial** — some parts done and checked; **Planned** — not built yet. Statuses change only after a check.
 
-Stage: real APIs wired behind `USE_FAKES` (2026-12-12). Manual emulator checks: all eight screens in fake mode (`docs/manual-checks.md`); the app has not been run against the real APIs yet.
+Stage: release v1.0.0+2 built, signed and archived locally, not published (2026-12-12). Manual checks in fake and real mode reported by the user (`docs/manual-checks.md`); no install on a physical phone yet.
 
 R1–R45 apply unchanged (Final Project brief, section 3). Their short titles below are taken from the Lab 2 requirement list as recorded in `lab2/docs/requirements.md`; the Lab 2 brief is the authoritative wording.
 
-**Count (2026-12-12): 63 requirements — Done 35 · Partial 15 · Planned 13.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
+**Count (2026-12-12): 63 requirements — Done 37 · Partial 19 · Planned 7.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
 
 ## R1–R45 (Lab 2, unchanged)
 
@@ -46,17 +46,17 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R32 | Files in documents dir, paths/settings in prefs, survive restart | photo copied to the documents directory, path and settings in prefs; the user saw photo, Dark mode and the Reading shelf kept after a restart | Done |
 | R33 | `docs/packages.md`; `pubspec.lock` committed | `docs/packages.md`; `pubspec.lock` committed | Done |
 | R34 | Folder structure `core/`, `features/<name>`, tests mirror `lib/`; `build()` ≤ 60 lines | `lib/core`, `lib/features/<name>`, `test/` mirrors `lib/`; longest `build()` 50 lines | Done |
-| R35 | Tests run offline and green | 117 tests, offline, `00:09 +117: All tests passed!` (2026-12-12) | Done |
+| R35 | Tests run offline and green | 117 tests, offline; `00:07`–`00:08 +117: All tests passed!` in three runs without Gradle running (2026-12-12) | Done |
 | R36 | Every named rule has a red-if-broken test | rules with tests: page ≤ total, finished = all pages, rating needs a started book, notes ≤ 500, failed delete keeps the entry, one save at a time, stale search answer dropped; not yet checked red by breaking them | Partial |
 | R37 | `flutter analyze` 0, `dart format .` clean | `flutter analyze`: No issues found; `dart format .`: 0 changed (2026-12-12) | Done |
 | R38 | No `print()`; `log()` in debug; `docs/trace.md` with a real trace | no `print()`; `log()` only; `docs/trace.md` later | Partial |
-| R39 | Own applicationId, name, version | applicationId `com.bakdaulet.booktrack`; version `1.0.0+2`; display name BookTrack; original launcher icon, adaptive icon and splash incl. Android 12 (`docs/release.md`); not yet seen on a device | Partial |
-| R40 | Own keystore, secrets gitignored, signed release | — | Planned |
+| R39 | Own applicationId, name, version | applicationId `com.bakdaulet.booktrack`, versionName `1.0.0`, versionCode 2 (+1000 × ABI in split APKs), label BookTrack — read from the signed APKs with `aapt2` (`docs/release.md`) | Done |
+| R40 | Own keystore, secrets gitignored, signed release | own keystore `booktrack-upload.jks` outside the repo; `key.properties` and `*.jks` ignored, history scanned; `apksigner` verifies all release APKs and the certificate SHA-256 equals the keystore's (`docs/release.md`) | Done |
 | R41 | `env/dev.json`, `env/prod.json`, About shows env | `lib/core/env.dart` reads every define; `env/dev.json` (fakes), `env/prod.json` (real hosts); About shows mode, build, environment and hosts (seen by the user) | Done |
-| R42 | Own icon, splash, name, platform permissions | CAMERA permission, iOS camera and photo-library strings; own icon, splash and name later | Partial |
-| R43 | `--obfuscate --split-debug-info`, symbols archived per version; install on a real phone | — | Planned |
-| R44 | GitHub Releases with the arm64 APK; fourteen-box checklist | v1.0.0, v1.1.0 | Planned |
-| R45 | README: what it is, screenshots, run lines, architecture, tests, team, decisions | — | Planned |
+| R42 | Own icon, splash, name, platform permissions | CAMERA permission, iOS camera and photo-library strings; original icon, adaptive icon, splash incl. Android 12 and the name BookTrack are in the APK; icon and splash not yet reported as seen on a device | Partial |
+| R43 | `--obfuscate --split-debug-info`, symbols archived per version; install on a real phone | v1.0.0 built with `--obfuscate --split-debug-info=symbols/1.0.0+2`; symbols archived read-only in `release_archive/v1.0.0`; install on a real phone not done | Partial |
+| R44 | GitHub Releases with the arm64 APK; fourteen-box checklist | 14-box checklist in `docs/release.md`, 12 boxes done; tag, push and GitHub Release with the arm64 APK not done | Partial |
+| R45 | README: what it is, screenshots, run lines, architecture, tests, team, decisions | README: what it is, run lines, checks, architecture, release; screenshots, team and decisions not yet | Partial |
 
 ## F1–F18 (Final Project, new or higher)
 
@@ -73,11 +73,11 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F9 | Catalogue offline from file cache with stale banner; honest offline collection view; retry restores both | catalogue: file cache + offline banner with the save time + Retry; collection: last loaded list + last error + Retry (widget tests); not checked offline on a device | OK | Partial |
 | F10 | Each `ApiException` → specific message (401, 404, 5xx, offline, bad response) | 401 → login; 404 → "no longer in the catalogue, Go back"; 5xx → message with the status + Retry; no connection → offline view; bad response → generic message and a `log()` with the field (tests) | 401: DummyJSON real, MockAPI via fake; 404: Open Library and MockAPI real; 5xx: fake | Done |
 | F11 | Runs end to end with `USE_FAKES=true`; deterministic fakes for every screen | `USE_FAKES=true` runs every screen on deterministic fakes; the user ran all eight screens this way on the emulator (`docs/manual-checks.md`) | — | Done |
-| F12 | ≥ 15 green tests < 15 s offline; widget test per feature + auth gate | 117 tests offline; runner `00:09`–`00:10` in three runs (2026-12-12), 14.0–15.2 s wall time including the Flutter tool start; widget tests for every feature and the auth gate | — | Done |
+| F12 | ≥ 15 green tests < 15 s offline; widget test per feature + auth gate | 117 tests offline; runner `00:07`–`00:08`, 11.3–12.6 s wall time in three runs with no Gradle daemon running (2026-12-12; with idle Gradle daemons it was 15–16 s); widget tests for every feature and the auth gate | — | Done |
 | F13 | analyze 0, format clean, layer script empty, no `print`, no bare `!`, `build()` ≤ 60, no empty catch | analyze 0, format clean, layer script empty, no `print`, no `!`, longest `build()` 54 lines, no empty catch | — | Done |
 | F14 | `docs/decisions.md`: 10–15 decisions with owner and rejected alternative | — | — | Planned |
-| F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | — | — | Planned |
-| F16 | Own applicationId, icon, splash, name; signed; obfuscated; symbols per version; 14-box checklist | — | — | Planned |
+| F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | v1.0.0+2 built, signed and archived; `CHANGELOG.md`; version bump — not published on GitHub Releases yet; v1.1.0 later | — | Partial |
+| F16 | Own applicationId, icon, splash, name; signed; obfuscated; symbols per version; 14-box checklist | own applicationId, icon, adaptive icon, splash, name; signed with own key; obfuscated; symbols per version; checklist 12 of 14 (`docs/release.md`) | — | Partial |
 | F17 | Installed on a real phone over mobile data; About shows version/mode/env/host; `docs/screenshot_about_release.png` | — | — | Planned (needs an Android phone) |
 | F18 | README for a stranger + 2-minute screen recording | — | — | Planned |
 
