@@ -50,7 +50,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R36 | Every named rule has a red-if-broken test | rules with tests: page ≤ total, finished = all pages, rating needs a started book, notes ≤ 500, failed delete keeps the entry, one save at a time, stale search answer dropped; not yet checked red by breaking them | Partial |
 | R37 | `flutter analyze` 0, `dart format .` clean | `flutter analyze`: No issues found; `dart format .`: 0 changed (2026-12-12) | Done |
 | R38 | No `print()`; `log()` in debug; `docs/trace.md` with a real trace | no `print()`; `log()` only; `docs/trace.md` later | Partial |
-| R39 | Own applicationId, name, version | applicationId `com.bakdaulet.booktrack`; version `0.1.0+1`; name and icon later | Partial |
+| R39 | Own applicationId, name, version | applicationId `com.bakdaulet.booktrack`; version `1.0.0+2`; display name BookTrack; original launcher icon, adaptive icon and splash incl. Android 12 (`docs/release.md`); not yet seen on a device | Partial |
 | R40 | Own keystore, secrets gitignored, signed release | — | Planned |
 | R41 | `env/dev.json`, `env/prod.json`, About shows env | `lib/core/env.dart` reads every define; `env/dev.json` (fakes), `env/prod.json` (real hosts); About shows mode, build, environment and hosts (seen by the user) | Done |
 | R42 | Own icon, splash, name, platform permissions | CAMERA permission, iOS camera and photo-library strings; own icon, splash and name later | Partial |
