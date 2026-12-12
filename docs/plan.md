@@ -29,10 +29,12 @@ Nothing is built before `PROPOSAL.md` is approved. Order follows the brief: fake
 - [ ] `env/prod.json` (with the release work).
 - [ ] Run on an emulator with `USE_FAKES=true` (manual check by the user).
 
-## Step 2 — Screens against fakes (weeks 13–14)
-- ChangeNotifiers with two tests each: `AuthModel`, `SearchModel`, `BookDetailModel`, `LibraryModel`, `ProgressFormModel`, `StatsModel`, `ProfileModel`, `SettingsModel`.
-- Explore Books with four states first, then Details, My Library, Reading Progress, Statistics (join, F5), Profile, About.
-- Adaptive layouts at 600 px, dark mode, large font check.
+## Step 2 — Screens against fakes (weeks 13–14) — done in code 2026-12-12
+- [x] Book Details, My Library (filter, edit, delete with confirm), Reading Progress (validated form, PopScope), Statistics (join, F5), Profile (photo, appearance, default shelf, sign out), About (version, mode, env, hosts, licences).
+- [x] Bottom navigation (rail from 600 px); own warm theme; dark mode; large-font tests.
+- [x] Model and widget tests for every feature (88 tests).
+- [ ] Manual run of the new screens on the emulator (user), including camera permission flows.
+- [ ] Red-first check of the named rules (R36).
 
 ## Step 3 — Real APIs (week 14)
 - `HttpBookRepository` (Open Library, paging + debounce + User-Agent), `HttpEntryRepository` (MockAPI CRUD), `HttpAuthRepository` (DummyJSON).

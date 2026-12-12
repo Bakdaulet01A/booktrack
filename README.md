@@ -2,7 +2,7 @@
 
 A university student finds a book in the Open Library catalogue, adds it to a personal library and tracks how many pages are read until it is finished.
 
-Final Project, Mobile Development. Stage: **fake-first skeleton** — Login and Explore run on deterministic fakes; real APIs are not wired yet.
+Final Project, Mobile Development. Stage: **all eight screens on fakes** — Login, Explore, Book Details, My Library, Reading Progress, Statistics, Profile, About run on deterministic fake repositories; real APIs are not wired yet. 88 tests.
 
 ## Run
 
