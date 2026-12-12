@@ -3,11 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/api_exception.dart';
+import '../../core/list_status.dart';
 import 'book.dart';
 import 'book_repository.dart';
-
-/// The four states of a list (R21).
-enum ListStatus { loading, error, empty, data }
 
 /// Search-as-you-type over the catalogue with the server's own paging (F4).
 class SearchModel extends ChangeNotifier {

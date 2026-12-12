@@ -1,4 +1,5 @@
 import 'package:booktrack/core/api/api_exception.dart';
+import 'package:booktrack/core/list_status.dart';
 import 'package:booktrack/features/catalogue/fake_book_repository.dart';
 import 'package:booktrack/features/catalogue/search_model.dart';
 import 'package:flutter_test/flutter_test.dart';
