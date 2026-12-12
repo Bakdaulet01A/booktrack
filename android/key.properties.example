@@ -1,0 +1,6 @@
+# Copy to android/key.properties (ignored by git) and fill in.
+# The keystore is BookTrack's own; never reuse another project's key.
+storeFile=C:/Users/<you>/keys/booktrack-upload.jks
+storePassword=<keystore password>
+keyAlias=booktrack
+keyPassword=<key password>
