@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/widgets/column_list.dart';
 import '../../../core/widgets/error_view.dart';
 import '../search_model.dart';
 import 'book_tile.dart';
 
-/// The results; asks for the next page near the end of the list (F4).
+/// The results: one column on phones, more from 600 px (F6). Asks for the
+/// next page near the end (F4).
 class BookList extends StatelessWidget {
   const BookList({super.key, required this.model});
 
@@ -18,18 +20,24 @@ class BookList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final books = model.books;
-    final footer = model.isLoadingMore || model.error != null;
+    final footer = model.isLoadingMore || model.error != null
+        ? _Footer(model: model)
+        : null;
     return NotificationListener<ScrollNotification>(
       onNotification: _onScroll,
       child: RefreshIndicator(
         onRefresh: () => model.search(model.query),
-        child: ListView.builder(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          itemCount: books.length + (footer ? 1 : 0),
-          itemBuilder: (context, index) => index < books.length
-              ? BookTile(book: books[index])
-              : _Footer(model: model),
+        child: LayoutBuilder(
+          builder: (context, constraints) => ColumnList(
+            // One column on phones, two or three from 600 px (F6).
+            columns: constraints.maxWidth < 600
+                ? 1
+                : (constraints.maxWidth ~/ 380).clamp(2, 3),
+            itemCount: books.length,
+            itemBuilder: (_, i) => BookTile(book: books[i]),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            footer: footer,
+          ),
         ),
       ),
     );

@@ -35,7 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _password.text,
     );
     if (!mounted || !ok) return;
-    await Navigator.pushReplacementNamed(context, Routes.explore);
+    await Navigator.pushReplacementNamed(context, Routes.home);
   }
 
   @override
