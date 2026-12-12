@@ -97,4 +97,26 @@ void main() {
     expect(fox.dy, hobbit.dy, reason: 'two books side by side');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('offline reload keeps the last list with the error and Retry', (
+    tester,
+  ) async {
+    final deps = await pumpBookTrack(tester);
+    await openTab(tester, 'My Library');
+
+    deps.entries.failWith = const NoConnectionException();
+    await tester.fling(find.text('The Hobbit'), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining('Showing the last loaded list.'),
+      findsOneWidget,
+    );
+    expect(find.text('The Hobbit'), findsOneWidget);
+
+    deps.entries.failWith = null;
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Showing the last loaded list.'), findsNothing);
+  });
 }

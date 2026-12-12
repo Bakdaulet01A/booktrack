@@ -6,6 +6,7 @@ import '../../../core/list_status.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../../core/widgets/offline_banner.dart';
 import '../search_model.dart';
 import 'book_list.dart';
 
@@ -34,7 +35,17 @@ class BookResults extends StatelessWidget {
         actionLabel: 'Clear search',
         onAction: () => model.search(''),
       ),
-      ListStatus.data => BookList(model: model),
+      ListStatus.data => Column(
+        children: [
+          if (model.savedAt case final savedAt?)
+            OfflineBanner(
+              message: 'Offline: showing saved results.',
+              savedAt: savedAt,
+              onRetry: () => model.search(model.query),
+            ),
+          Expanded(child: BookList(model: model)),
+        ],
+      ),
     };
   }
 }

@@ -30,8 +30,13 @@ class SearchModel extends ChangeNotifier {
   bool _loading = false;
   bool _loadingMore = false;
   ApiException? _error;
+  DateTime? _savedAt;
 
   String get query => _query;
+
+  /// Not null when the list came from the file cache (offline): when it
+  /// was saved. The screen shows the offline banner with this time.
+  DateTime? get savedAt => _savedAt;
   List<Book> get books => _books;
   int get numFound => _numFound;
   ApiException? get error => _error;
@@ -64,6 +69,7 @@ class SearchModel extends ChangeNotifier {
     _page = 0;
     _numFound = 0;
     _error = null;
+    _savedAt = null;
     _loadingMore = false;
     if (_query.isEmpty) {
       _loading = false;
@@ -77,6 +83,7 @@ class SearchModel extends ChangeNotifier {
       _books = result.books;
       _page = result.page;
       _numFound = result.numFound;
+      _savedAt = result.savedAt;
     } on ApiException catch (error) {
       if (generation != _generation) return;
       _error = error;

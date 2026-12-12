@@ -1,4 +1,5 @@
 import 'package:booktrack/core/api/api_exception.dart';
+import 'package:booktrack/features/catalogue/book.dart';
 import 'package:booktrack/features/catalogue/explore_screen.dart';
 import 'package:booktrack/features/catalogue/fake_book_repository.dart';
 import 'package:booktrack/features/catalogue/search_model.dart';
@@ -82,4 +83,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('The Hobbit'), findsOneWidget);
   });
+
+  testWidgets('offline: saved results with the save time and Retry', (
+    tester,
+  ) async {
+    // A page as CachingBookRepository returns it when offline.
+    final offline = _OfflineRepository(DateTime(2026, 12, 12, 9, 30));
+    final cached = await pumpExplore(tester, offline);
+    await cached.search('hobbit');
+    await tester.pump();
+
+    expect(
+      find.text('Offline: showing saved results. Saved 12 Dec, 09:30.'),
+      findsOneWidget,
+    );
+    expect(find.text('The Hobbit'), findsOneWidget);
+  });
+}
+
+class _OfflineRepository extends FakeBookRepository {
+  _OfflineRepository(this.savedAt);
+
+  final DateTime savedAt;
+
+  @override
+  Future<BookPage> search(String query, {int page = 1, int limit = 20}) async {
+    final live = await super.search(query, page: page, limit: limit);
+    return BookPage(
+      books: live.books,
+      numFound: live.numFound,
+      page: page,
+      savedAt: savedAt,
+    );
+  }
 }

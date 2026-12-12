@@ -135,9 +135,14 @@ class BookPage {
     required this.books,
     required this.numFound,
     required this.page,
+    this.savedAt,
   });
 
   final List<Book> books;
   final int numFound;
   final int page;
+
+  /// Set when the page came from the file cache because the network
+  /// failed: the time it was saved (F9).
+  final DateTime? savedAt;
 }

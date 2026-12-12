@@ -7,6 +7,7 @@ import '../../core/list_status.dart';
 import '../../core/widgets/empty_view.dart';
 import '../../core/widgets/error_view.dart';
 import '../../core/widgets/loading_view.dart';
+import '../../core/widgets/offline_banner.dart';
 import '../profile/settings_model.dart';
 import 'library_model.dart';
 import 'widgets/entry_list.dart';
@@ -72,7 +73,19 @@ class _LibraryBody extends StatelessWidget {
         actionLabel: 'Show all books',
         onAction: () => library.setFilter(null),
       ),
-      ListStatus.data => EntryList(entries: library.visibleEntries),
+      ListStatus.data => Column(
+        children: [
+          // An honest offline view: the last loaded list and the last error.
+          if (library.error case final error?)
+            OfflineBanner(
+              message:
+                  'Showing the last loaded list. '
+                  '${ErrorView.messageFor(error)}',
+              onRetry: library.load,
+            ),
+          Expanded(child: EntryList(entries: library.visibleEntries)),
+        ],
+      ),
     };
   }
 }
