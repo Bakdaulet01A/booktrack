@@ -37,3 +37,14 @@ These are API checks only. The requirements stay **Planned** in `docs/requiremen
 - DummyJSON login with a wrong password (400).
 - `/auth/me` with an expired token (401 for an expired, not a missing, token).
 - MockAPI paging (`?page=&limit=`) and 5xx — 5xx will be covered by the fake repository.
+
+## App repositories against the real APIs (read-only smoke run, 2026-12-12)
+
+A temporary test (not committed) called the app's own repositories over the network. Nothing was written to MockAPI.
+
+| Call | Result |
+|---|---|
+| `HttpBookRepository.search('tolkien', limit: 5)`, pages 1 and 2 | 200; `numFound` 2134; 5 books on page 1; page 2 starts with "The Return of the King" |
+| `HttpBookRepository.details` of the first result | "The Hobbit", description present, 97 subjects |
+| `HttpEntryRepository.fetchAll()` | 200, 0 entries (the resource was empty at that moment) |
+| `HttpAuthRepository.login` (public demo user) + `me()` with the token | token received; `/auth/me` returned `emilys` |

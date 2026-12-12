@@ -36,10 +36,14 @@ Nothing is built before `PROPOSAL.md` is approved. Order follows the brief: fake
 - [ ] Manual run of the new screens on the emulator (user), including camera permission flows.
 - [ ] Red-first check of the named rules (R36).
 
-## Step 3 — Real APIs (week 14)
-- `HttpBookRepository` (Open Library, paging + debounce + User-Agent), `HttpEntryRepository` (MockAPI CRUD), `HttpAuthRepository` (DummyJSON).
-- File cache for catalogue + stale banner; offline view for the collection.
-- Error mapping F10; tests for each exception on screen.
+## Step 3 — Real APIs (week 14) — done in code 2026-12-12
+- [x] `HttpBookRepository` (Open Library search with `page`/`limit`/`fields`, works, User-Agent), `HttpEntryRepository` (MockAPI CRUD, no token), `HttpAuthRepository` (DummyJSON login, `/auth/me`).
+- [x] One `ApiClient` per host; only the DummyJSON client has the token; `Session` sends any 401 to login.
+- [x] `FileCache` + `CachingBookRepository`: offline catalogue with the save time; offline banner; last loaded library list with the error.
+- [x] `USE_FAKES` picks fakes or real repositories in `main.dart`; `env/dev.json`, `env/prod.json`.
+- [x] MockClient tests for every repository and the 401 flow (117 tests); debug APK built with `env/prod.json`.
+- [x] Read-only smoke run of the repositories against the real APIs (`docs/api-tests.md`).
+- [ ] Run the app against the real APIs on the emulator (user): login, search, add, edit, delete, offline cache.
 
 ## Step 4 — Milestone v1.0.0 (week 15)
 - ≥ 5 screens, ≥ 10 tests; keystore, signing, icon, splash; `--obfuscate --split-debug-info=symbols/1.0.0` (archive symbols!).
