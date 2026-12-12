@@ -1,6 +1,6 @@
 # BookTrack — Final Project Proposal
 
-**Status:** draft, waiting for instructor approval (week 12/13). Once approved, scope changes are agreed in writing in this file (see *Scope changes* at the end).
+**Status:** approved by the instructor — as reported by Bakdaulet Absatarov on 2026-12-12; the approval date and any written evidence are not stored here. From now on, scope changes are agreed in writing in this file (see *Scope changes* at the end).
 
 ## The user and the sentence
 

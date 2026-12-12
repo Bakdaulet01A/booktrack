@@ -1,17 +1,32 @@
-# booktrack
+# BookTrack
 
-A new Flutter project.
+A university student finds a book in the Open Library catalogue, adds it to a personal library and tracks how many pages are read until it is finished.
 
-## Getting Started
+Final Project, Mobile Development. Stage: **fake-first skeleton** — Login and Explore run on deterministic fakes; real APIs are not wired yet.
 
-This project is a starting point for a Flutter application.
+## Run
 
-A few resources to get you started if this is your first Flutter project:
+```
+flutter pub get
+flutter run --dart-define=USE_FAKES=true
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Demo account (public DummyJSON user): `emilys` / `emilyspass`. In Explore, the queries `offline` and `error` fail on purpose to show the error states.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Check
+
+```
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+flutter test
+bash tool/check_layers.sh
+```
+
+## Architecture
+
+- `lib/core/` — API client, sealed `ApiException`, JSON reads, secure store, theme, shared state widgets (reused from Lab 2).
+- `lib/features/<auth|catalogue|library|profile>/` — model, repository interface, `Fake…` and later `Http…` repository, ChangeNotifier, screens.
+- `lib/main.dart` — the only place that picks implementations; MultiProvider.
+- `test/` mirrors `lib/`.
+
+Docs: [Proposal](PROPOSAL.md) · [Team](TEAM.md) · [Requirements](docs/requirements.md) · [Plan](docs/plan.md) · [API tests](docs/api-tests.md) · [Packages](docs/packages.md)

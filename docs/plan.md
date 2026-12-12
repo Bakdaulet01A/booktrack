@@ -4,7 +4,8 @@ Nothing is built before `PROPOSAL.md` is approved. Order follows the brief: fake
 
 ## Step 0 — Proposal (week 12, now)
 - [x] `PROPOSAL.md`, `TEAM.md` (preliminary), `docs/requirements.md`, this plan.
-- [ ] Instructor approval; partner assigned → owners in `TEAM.md`.
+- [x] Instructor approval (reported by the student on 2026-12-12).
+- [ ] Partner assigned → owners in `TEAM.md`.
 - [ ] Separate GitHub repository for the pair.
 - [x] MockAPI resource `entries` (`https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/entries`, project shared with Lab 2 `trips`); base URL in `TEAM.md`.
 - [x] Postman screenshots in `docs/postman/` — 12 checks, see `docs/api-tests.md`.
@@ -18,12 +19,15 @@ Nothing is built before `PROPOSAL.md` is approved. Order follows the brief: fake
 - Open Library 404 body `{"error":"notfound"}` was shown as Text — do not rely on the content type.
 - `numFound` changed between two pages (4095 → 4096) — stop paging when a page returns fewer than `limit` docs.
 
-## Step 1 — Skeleton (week 13)
-- `flutter create` with `kz.bakdaulet.booktrack` (proposed).
-- Copy **only** `lib/core/` and `tool/check_layers.sh` from Lab 2; remove Lab 2-specific parts; `env/dev.json`, `env/prod.json`.
-- `main.dart` wiring with `USE_FAKES`; routes; auth gate.
-- Models `Book`, `LibraryEntry`, `AuthUser` with `fromJson`/`toJson`/`copyWith` + round-trip tests.
-- Abstract repository + `Fake…Repository` (deterministic, `failWith`, `delay`) for books, entries, auth.
+## Step 1 — Skeleton (week 13) — done 2026-12-12
+- [x] `flutter create` with applicationId `com.bakdaulet.booktrack` (Android, iOS).
+- [x] Copied only `lib/core/` (API client, exceptions, JSON reads, secure store, theme, shared widgets) and `tool/check_layers.sh` from Lab 2; `env.dart` adapted; `env/dev.json`.
+- [x] `main.dart` with MultiProvider; routes; auth gate from the stored token.
+- [x] Models `Book`, `LibraryEntry`, `AuthUser`; round-trip and real-response tests.
+- [x] Interfaces + deterministic `Fake…Repository` (`failWith`, `delay`) for books, entries, auth.
+- [x] `AuthModel`, `SearchModel`, `LibraryModel`, `SettingsModel` with ≥ 2 tests each; Login and Explore (four states) with widget tests.
+- [ ] `env/prod.json` (with the release work).
+- [ ] Run on an emulator with `USE_FAKES=true` (manual check by the user).
 
 ## Step 2 — Screens against fakes (weeks 13–14)
 - ChangeNotifiers with two tests each: `AuthModel`, `SearchModel`, `BookDetailModel`, `LibraryModel`, `ProgressFormModel`, `StatsModel`, `ProfileModel`, `SettingsModel`.
