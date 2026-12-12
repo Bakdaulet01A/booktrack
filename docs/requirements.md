@@ -2,11 +2,11 @@
 
 Status legend: **Done** — in code and checked (tests, analyzer); **Partial** — some parts done and checked; **Planned** — not built yet. Statuses change only after a check.
 
-Stage: release v1.0.0+2 built, signed and archived locally, not published (2026-12-12). Manual checks in fake and real mode reported by the user (`docs/manual-checks.md`); no install on a physical phone yet.
+Stage: Milestone v1.0.0+2 — signed release verified on the emulator (2026-12-12); GitHub Release v1.0.0 being published. No install on a physical phone yet.
 
 R1–R45 apply unchanged (Final Project brief, section 3). Their short titles below are taken from the Lab 2 requirement list as recorded in `lab2/docs/requirements.md`; the Lab 2 brief is the authoritative wording.
 
-**Count (2026-12-12): 63 requirements — Done 37 · Partial 19 · Planned 7.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
+**Count (2026-12-12): 63 requirements — Done 38 · Partial 19 · Planned 6.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
 
 ## R1–R45 (Lab 2, unchanged)
 
@@ -53,7 +53,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R39 | Own applicationId, name, version | applicationId `com.bakdaulet.booktrack`, versionName `1.0.0`, versionCode 2 (+1000 × ABI in split APKs), label BookTrack — read from the signed APKs with `aapt2` (`docs/release.md`) | Done |
 | R40 | Own keystore, secrets gitignored, signed release | own keystore `booktrack-upload.jks` outside the repo; `key.properties` and `*.jks` ignored, history scanned; `apksigner` verifies all release APKs and the certificate SHA-256 equals the keystore's (`docs/release.md`) | Done |
 | R41 | `env/dev.json`, `env/prod.json`, About shows env | `lib/core/env.dart` reads every define; `env/dev.json` (fakes), `env/prod.json` (real hosts); About shows mode, build (`kReleaseMode`), environment (`local (no env file)` without an env file) and hosts; `test/core/env_test.dart`; release `libapp.so` checked for ENV=prod by `tool/verify_apk.sh` | Done |
-| R42 | Own icon, splash, name, platform permissions | INTERNET (added to the main manifest after the first release build lacked it; test guards it) and CAMERA permissions, iOS camera and photo-library strings; original icon, adaptive icon, splash incl. Android 12 and the name BookTrack are in the APK; icon and splash not yet reported as seen on a device | Partial |
+| R42 | Own icon, splash, name, platform permissions | INTERNET and CAMERA in the release manifest (test guards them), iOS camera and photo-library strings; original icon, adaptive icon, splash incl. Android 12, name BookTrack; release installed and run on the emulator (screenshot 18) | Done |
 | R43 | `--obfuscate --split-debug-info`, symbols archived per version; install on a real phone | v1.0.0 built with `--obfuscate --split-debug-info=symbols/1.0.0+2`; symbols archived read-only in `release_archive/v1.0.0`; install on a real phone not done | Partial |
 | R44 | GitHub Releases with the arm64 APK; fourteen-box checklist | 14-box checklist in `docs/release.md`, 12 boxes done; tag, push and GitHub Release with the arm64 APK not done | Partial |
 | R45 | README: what it is, screenshots, run lines, architecture, tests, team, decisions | README: what it is, run lines, checks, architecture, release; screenshots, team and decisions not yet | Partial |
@@ -78,7 +78,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F14 | `docs/decisions.md`: 10–15 decisions with owner and rejected alternative | — | — | Planned |
 | F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | v1.0.0+2 built, signed and archived; `CHANGELOG.md`; version bump — not published on GitHub Releases yet; v1.1.0 later | — | Partial |
 | F16 | Own applicationId, icon, splash, name; signed; obfuscated; symbols per version; 14-box checklist | own applicationId, icon, adaptive icon, splash, name; signed with own key; obfuscated; symbols per version; checklist 12 of 14 (`docs/release.md`) | — | Partial |
-| F17 | Installed on a real phone over mobile data; About shows version/mode/env/host; `docs/screenshot_about_release.png` | — | — | Planned (needs an Android phone) |
+| F17 | Installed on a real phone over mobile data; About shows version/mode/env/host; `docs/screenshot_about_release.png` | About shows version, mode, build, environment and hosts — release 1.0.0 (4002) seen on the emulator (`docs/postman/18_release_v1.0.0_about.png`); install on a physical phone over mobile data and `docs/screenshot_about_release.png` not done | — | Partial |
 | F18 | README for a stranger + 2-minute screen recording | — | — | Planned |
 
 ## API checks in Postman (2026-12-11)

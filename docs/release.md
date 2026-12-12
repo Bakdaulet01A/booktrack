@@ -94,8 +94,12 @@ Symbol hashes: `release_archive/v1.0.0/SHA256SUMS`.
 - [x] 11. APKs and debug symbols archived read-only with `SHA256SUMS`.
 - [x] 12. No secrets in git: `key.properties` and `*.jks` ignored, history scanned.
 - [ ] 13. Installed on a real Android phone over mobile data; About screenshot `docs/screenshot_about_release.png` (F17) — not done.
-- [ ] 14. Tag `v1.0.0`, push, GitHub Release with the arm64 APK and the changelog — not done.
+- [ ] 14. Tag `v1.0.0`, push, GitHub Release with the three APKs, `SHA256SUMS` and release notes — in progress (2026-12-12).
+
+## Emulator check of the release (2026-12-12)
+
+The archived x86_64 APK of the 22:12 build, installed on the Pixel 7 emulator (Android 14), passed `tool/verify_apk.sh --installed` and showed About 1.0.0 (4002), real APIs, release, prod (screenshot 18) — reported by the developer, see `docs/manual-checks.md`.
 
 ## Not done yet
 
-- Checklist boxes 13 and 14.
+- Checklist box 13 (physical phone).

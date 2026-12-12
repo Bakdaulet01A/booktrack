@@ -83,3 +83,17 @@ Reported by Bakdaulet Absatarov: INTERNET `granted=true`, sign-in works. About: 
 
 Checked afterwards with adb (22:08): the installed app was a debug build from `flutter run` at 22:03 (debuggable, Android Debug signer, versionCode 2), not the release APK — details in `docs/release.md`. So the sign-in result above was obtained with that debug build. The current release build (22:12) has not been installed or checked on the emulator yet.
 
+## 2026-12-12 — signed release v1.0.0 (22:12 build), Pixel 7 emulator, Android 14, x86_64
+
+Reported by Bakdaulet Absatarov, after uninstalling the debug build and installing the archived x86_64 release APK:
+
+| Check | Result |
+|---|---|
+| `bash tool/verify_apk.sh --installed emulator-5554` | versionName 1.0.0, versionCode 4002, not debuggable, INTERNET, signed with the BookTrack key, ENV=prod compiled in |
+| Sign in (DummyJSON) | works |
+| About | 1.0.0 (4002), real APIs, release, prod, the three correct hosts |
+
+Screenshot: [18](postman/18_release_v1.0.0_about.png) — About of the installed release, as listed above; no tokens visible.
+
+Not done: install on a physical Android phone over mobile data (F17).
+
