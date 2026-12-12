@@ -13,19 +13,44 @@ import 'api_exception.dart';
 ///
 /// When [store] is given, every request carries `Authorization: Bearer`
 /// read from secure storage; repositories and screens never see the token.
+/// Only the auth host gets a store, so other hosts never see the token.
 class ApiClient {
-  ApiClient(this._client, {required this.host, SecureStore? store})
-    : _tokens = store;
+  ApiClient(
+    this._client, {
+    required this.host,
+    SecureStore? store,
+    this.headers = const {},
+    this.timeout = const Duration(seconds: 10),
+    this.onUnauthorized,
+  }) : _tokens = store;
 
   /// A client with a real network connection, for main.dart.
-  factory ApiClient.network({required String host, SecureStore? store}) =>
-      ApiClient(http.Client(), host: host, store: store);
-
-  static const timeout = Duration(seconds: 10);
+  factory ApiClient.network({
+    required String host,
+    SecureStore? store,
+    Map<String, String> headers = const {},
+    VoidCallback? onUnauthorized,
+  }) => ApiClient(
+    http.Client(),
+    host: host,
+    store: store,
+    headers: headers,
+    onUnauthorized: onUnauthorized,
+  );
 
   final http.Client _client;
   final String host;
   final SecureStore? _tokens;
+
+  /// Sent with every request, for example a User-Agent.
+  final Map<String, String> headers;
+
+  /// No answer within this time is [NoConnectionException].
+  final Duration timeout;
+
+  /// Called on every 401 before [UnauthorizedException] is thrown, so the
+  /// app can send the user to the login screen (F3).
+  final VoidCallback? onUnauthorized;
 
   Future<dynamic> get(String path, {Map<String, String>? query}) =>
       _request('GET', path, query: query);
@@ -62,6 +87,7 @@ class ApiClient {
   Future<Map<String, String>> _headers({required bool hasBody}) async {
     final token = await _tokens?.readToken();
     return {
+      ...headers,
       'Accept': 'application/json',
       if (hasBody) 'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
@@ -100,7 +126,10 @@ class ApiClient {
 
   void _check(http.Response response, Set<int> expected) {
     final status = response.statusCode;
-    if (status == 401) throw const UnauthorizedException();
+    if (status == 401) {
+      onUnauthorized?.call();
+      throw const UnauthorizedException();
+    }
     if (status == 404) throw const NotFoundException();
     if (status >= 500) throw ServerException(status);
     if (status >= 400) {

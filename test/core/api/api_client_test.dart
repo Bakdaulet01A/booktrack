@@ -84,4 +84,45 @@ void main() {
 
     expect(sent?.headers.containsKey('Authorization'), isFalse);
   });
+
+  test('extra headers are sent with every request', () async {
+    late http.BaseRequest seen;
+    final api = ApiClient(
+      MockClient((request) async {
+        seen = request;
+        return http.Response('{}', 200);
+      }),
+      host: 'example.com',
+      headers: const {'User-Agent': 'BookTrack/test'},
+    );
+
+    await api.get('/x');
+
+    expect(seen.headers['User-Agent'], 'BookTrack/test');
+  });
+
+  test('401 calls onUnauthorized, then throws', () async {
+    var calls = 0;
+    final api = ApiClient(
+      MockClient((_) async => http.Response('{"message":"x"}', 401)),
+      host: 'example.com',
+      onUnauthorized: () => calls++,
+    );
+
+    await expectLater(api.get('/x'), throwsA(isA<UnauthorizedException>()));
+    expect(calls, 1);
+  });
+
+  test('no answer within the timeout is NoConnectionException', () {
+    final api = ApiClient(
+      MockClient((_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        return http.Response('{}', 200);
+      }),
+      host: 'example.com',
+      timeout: const Duration(milliseconds: 20),
+    );
+
+    expect(api.get('/x'), throwsA(isA<NoConnectionException>()));
+  });
 }
