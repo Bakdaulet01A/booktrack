@@ -1,3 +1,4 @@
+import 'package:booktrack/core/api/session.dart';
 import 'package:booktrack/core/app/booktrack_app.dart';
 import 'package:booktrack/core/storage/photo_store.dart';
 import 'package:booktrack/features/auth/auth_model.dart';
@@ -29,16 +30,19 @@ class TestDeps {
   TestDeps({
     FakeEntryRepository? entries,
     FakeBookRepository? books,
-    FakeAuthRepository? auth,
+    AuthRepository? auth,
   }) : entries = entries ?? FakeEntryRepository(),
        books = books ?? FakeBookRepository(),
        auth = auth ?? FakeAuthRepository();
 
   final FakeEntryRepository entries;
   final FakeBookRepository books;
-  final FakeAuthRepository auth;
+
+  /// Replaceable, so a test can use the Http repository with a MockClient.
+  AuthRepository auth;
   final store = MemorySecureStore();
   final photos = FakePhotoSource();
+  final session = Session();
   late SharedPreferences prefs;
 }
 
@@ -78,6 +82,7 @@ Future<TestDeps> pumpBookTrack(
           Provider<AuthRepository>.value(value: d.auth),
           Provider<PhotoSource>.value(value: d.photos),
           Provider<PhotoStore>.value(value: FakePhotoStore()),
+          ChangeNotifierProvider.value(value: d.session),
           ChangeNotifierProvider(create: (_) => AuthModel(d.auth, d.store)),
           ChangeNotifierProvider(create: (_) => SettingsModel(d.prefs)),
           ChangeNotifierProvider(create: (_) => LibraryModel(d.entries)),
