@@ -35,4 +35,4 @@ First release of BookTrack, the Final Project for the Mobile Development course:
 - MockAPI and DummyJSON are public demo services: the library is shared demo data, not a private account.
 - iOS was not built (developed on Windows).
 
-Full history: [CHANGELOG.md](../CHANGELOG.md).
+Full history: [CHANGELOG.md](https://github.com/Bakdaulet01A/booktrack/blob/v1.0.0/CHANGELOG.md).
