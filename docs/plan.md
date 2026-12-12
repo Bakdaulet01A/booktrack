@@ -7,7 +7,7 @@ Nothing is built before `PROPOSAL.md` is approved. Order follows the brief: fake
 - [ ] Instructor approval; partner assigned → owners in `TEAM.md`.
 - [ ] Separate GitHub repository for the pair.
 - [x] MockAPI resource `entries` (`https://6b1af0e311ecea21e8b6c632.mockapi.io/api/v1/entries`, project shared with Lab 2 `trips`); base URL in `TEAM.md`.
-- [x] Postman screenshots in `docs/postman/` — 12 checks, see `docs/api-tests.md` (screenshot 11 to be added after the tokens are masked).
+- [x] Postman screenshots in `docs/postman/` — 12 checks, see `docs/api-tests.md`.
 - [ ] Optional extra checks: DummyJSON login 400 (wrong password), `/auth/me` with an expired token, MockAPI `?page=&limit=`.
 
 ## Lessons from the API checks (apply in Step 1–3)

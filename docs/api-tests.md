@@ -19,10 +19,10 @@ Base URLs:
 | 8 | `GET /works/OL45804W.json` | 200 | **200 OK** | "Fantastic Mr Fox"; `authors[]` holds only `{author: {key}}`, no names | [08](postman/08_openlibrary_details.png) |
 | 9 | `GET /search.json?q=harry+potter&limit=5&page=2` | 200, next page | **200 OK** | `start: 5` — server paging works; `numFound: 4096` (changed by 1 since #7) | [09](postman/09_openlibrary_pagination.png) |
 | 10 | `GET /works/OL999999999W.json` | 404 | **404 Not Found** | body `{"error": "notfound", "key": "/works/OL999999999W"}`, shown by Postman as Text | [10](postman/10_openlibrary_404.png) |
-| 11 | `POST /auth/login` (public DummyJSON demo user `emilys`, `expiresInMins: 30`) | 200, tokens | **200 OK** | `accessToken`, `refreshToken`, user fields. **Screenshot not committed: tokens are visible; to be added after masking** | 11 (pending) |
+| 11 | `POST /auth/login` (public DummyJSON demo user `emilys`, `expiresInMins: 30`) | 200, tokens | **200 OK** | `accessToken`, `refreshToken` (masked in the screenshot), user fields | [11](postman/11_dummyjson_login.png) |
 | 12 | `GET /auth/me` without a token | 401 | **401 Unauthorized** | `{"message": "Access Token is required"}` | [12](postman/12_dummyjson_401.png) |
 
-Result: 12 of 12 statuses as expected. Security check: no tokens visible in screenshots 1–10 and 12 (MockAPI and Open Library need none; #12 uses *No Auth*). Screenshot 11 shows full JWTs and is kept out of git until masked.
+Result: 12 of 12 statuses as expected. Security check: no tokens visible in any screenshot. MockAPI and Open Library need none; #12 uses *No Auth*; in #11 both `accessToken` and `refreshToken` are fully masked by the user (checked on 2026-12-12). The password `emilyspass` is the public DummyJSON demo account, not a secret.
 
 ## What these checks cover
 
