@@ -64,3 +64,16 @@ Screenshots of this run:
 | 16 | Emulator in airplane mode: Explore shows "Offline: showing saved results. Saved 12 Dec, 11:03." with Retry and the Harry Potter results | [16](postman/16_real_offline_cache.png) |
 
 No screenshot 17 was found in `docs/postman`. No tokens are visible in screenshots 13–16 (MockAPI needs none). Details of each check beyond this list (for example which errors were triggered for Retry) were not reported, so they are not recorded here.
+
+## 2026-12-12 — signed release v1.0.0 (first build), Pixel 7 emulator, Android 14, x86_64
+
+Reported by Bakdaulet Absatarov:
+
+| Check | Result |
+|---|---|
+| Install the signed APK | installed |
+| Sign in | **failed**: "No connection. Check the network and retry." |
+| `adb -s emulator-5554 shell dumpsys package com.bakdaulet.booktrack \| Select-String "android.permission.INTERNET"` | no output |
+
+Cause and fix in `docs/release.md` (no INTERNET in the release manifest). The fixed build has not been checked on the emulator or a phone yet.
+

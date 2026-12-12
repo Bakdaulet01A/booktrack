@@ -17,8 +17,11 @@ First release candidate.
 - Original icon, adaptive icon, splash (Android 12 included); display name BookTrack.
 - Release signing with BookTrack's own keystore (outside git); obfuscated split-per-ABI build; symbols archived per version.
 
+### Fixed (before publishing)
+- Release builds now declare `android.permission.INTERNET`; the first 1.0.0 build lacked it and could not reach any API.
+
 ### Quality
-- 117 offline tests; `flutter analyze` 0 issues; `dart format` clean; layer script clean.
+- 119 offline tests; `flutter analyze` 0 issues; `dart format` clean; layer script clean.
 
 ## [0.1.0+1] — 2026-12-12 (internal)
 
