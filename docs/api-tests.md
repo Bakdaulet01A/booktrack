@@ -48,3 +48,8 @@ A temporary test (not committed) called the app's own repositories over the netw
 | `HttpBookRepository.details` of the first result | "The Hobbit", description present, 97 subjects |
 | `HttpEntryRepository.fetchAll()` | 200, 0 entries (the resource was empty at that moment) |
 | `HttpAuthRepository.login` (public demo user) + `me()` with the token | token received; `/auth/me` returned `emilys` |
+
+## Server state after actions in the app (real mode, 2026-12-12)
+
+Screenshots 13–15 are Postman `GET /api/v1/entries` requests made after creating, editing and deleting an entry in the app: 200 OK each time, with the new entry (page 50), the edited entry (page 150) and an empty list. Screenshot 16 is the app offline. See `docs/manual-checks.md`.
+

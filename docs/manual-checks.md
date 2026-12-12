@@ -38,3 +38,29 @@ Reported by Bakdaulet Absatarov (emulator model as in the first run; no screensh
 | About | version 0.1.0 (1), fake data, debug, local, the three API hosts |
 
 Not reported in this run (so not marked as checked): Retry after an error, discard-changes dialog, gallery pick, layout at 600 px or wider, the largest system font, real APIs.
+
+## 2026-12-12 — fake mode and real mode, emulator, debug build
+
+Reported by Bakdaulet Absatarov: the manual checks in fake mode (`env/dev.json`) and real mode (`env/prod.json`) are complete. Reported as working:
+
+| Check | Result |
+|---|---|
+| Authorization (DummyJSON in real mode) | works |
+| Book search (Open Library) | works |
+| Pagination of search results | works |
+| CRUD of library entries (MockAPI in real mode) | works |
+| Offline cache with the save time | works |
+| Retry | works |
+| Camera | works |
+| Settings kept | works |
+
+Screenshots of this run:
+
+| # | What it shows | File |
+|---|---|---|
+| 13 | Postman `GET /api/v1/entries` after adding The Hobbit in the app: one entry, `currentPage` 50, `totalPages` 310, `status` `reading` — 200 OK | [13](postman/13_real_app_create.png) |
+| 14 | The same request after editing the progress in the app: `currentPage` 150 — 200 OK | [14](postman/14_real_app_update.png) |
+| 15 | The same request after deleting the entry in the app: `[]` — 200 OK | [15](postman/15_real_app_delete.png) |
+| 16 | Emulator in airplane mode: Explore shows "Offline: showing saved results. Saved 12 Dec, 11:03." with Retry and the Harry Potter results | [16](postman/16_real_offline_cache.png) |
+
+No screenshot 17 was found in `docs/postman`. No tokens are visible in screenshots 13–16 (MockAPI needs none). Details of each check beyond this list (for example which errors were triggered for Retry) were not reported, so they are not recorded here.
