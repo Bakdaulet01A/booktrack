@@ -20,8 +20,11 @@ First release candidate.
 ### Fixed (before publishing)
 - Release builds now declare `android.permission.INTERNET`; the first 1.0.0 build lacked it and could not reach any API.
 
+- About marks a build made without an env file (`local (no env file)`), so a plain `flutter run` cannot be mistaken for the production build.
+
 ### Quality
-- 119 offline tests; `flutter analyze` 0 issues; `dart format` clean; layer script clean.
+- `tool/verify_apk.sh` checks an APK or the installed app: not debuggable, BookTrack signer, INTERNET, ENV=prod.
+- 127 offline tests; `flutter analyze` 0 issues; `dart format` clean; layer script clean.
 
 ## [0.1.0+1] — 2026-12-12 (internal)
 

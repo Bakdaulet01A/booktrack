@@ -29,11 +29,30 @@ abstract final class Env {
   /// Run on deterministic fake repositories, without the network.
   static const useFakes = bool.fromEnvironment('USE_FAKES');
 
+  /// False when the app was built without `--dart-define-from-file`
+  /// (for example a plain `flutter run`): then every value is a default.
+  static const hasEnvFile = bool.hasEnvironment('ENV');
+
   static String get mode => useFakes ? 'fake' : 'real';
 
-  static String get buildMode {
-    if (kReleaseMode) return 'release';
-    if (kProfileMode) return 'profile';
+  /// The real Flutter build mode, from the compiler constants.
+  static String get buildMode =>
+      buildModeLabel(release: kReleaseMode, profile: kProfileMode);
+
+  /// What About shows; says so when no env file was given.
+  static String get environment =>
+      environmentLabel(name: name, fromFile: hasEnvFile);
+
+  @visibleForTesting
+  static String buildModeLabel({required bool release, required bool profile}) {
+    if (release) return 'release';
+    if (profile) return 'profile';
     return 'debug';
   }
+
+  @visibleForTesting
+  static String environmentLabel({
+    required String name,
+    required bool fromFile,
+  }) => fromFile ? name : '$name (no env file)';
 }

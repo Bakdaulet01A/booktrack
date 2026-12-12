@@ -35,7 +35,7 @@ class AboutScreen extends StatelessWidget {
                       Env.useFakes ? 'fake data' : 'real APIs',
                     ),
                     _Row('Build', Env.buildMode),
-                    const _Row('Environment', Env.name),
+                    _Row('Environment', Env.environment),
                     const _Row('Catalogue host', Env.catalogueHost),
                     const _Row('Library host', '${Env.host}${Env.basePath}'),
                     const _Row('Auth host', Env.authHost),

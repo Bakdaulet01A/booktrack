@@ -2,7 +2,7 @@
 
 A university student finds a book in the Open Library catalogue, adds it to a personal library and tracks how many pages are read until it is finished.
 
-Final Project, Mobile Development. Version **1.0.0+2** — release candidate, built and signed locally, not published yet. Open Library (catalogue), MockAPI `entries` (library), DummyJSON (auth); `USE_FAKES=true` runs everything on deterministic fakes. 119 tests. Changes: `CHANGELOG.md`.
+Final Project, Mobile Development. Version **1.0.0+2** — release candidate, built and signed locally, not published yet. Open Library (catalogue), MockAPI `entries` (library), DummyJSON (auth); `USE_FAKES=true` runs everything on deterministic fakes. 127 tests. Changes: `CHANGELOG.md`.
 
 ## Run
 
@@ -41,6 +41,7 @@ Signed with BookTrack's own keystore (outside git, `android/key.properties` igno
 ```
 flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbols/1.0.0+2 --dart-define-from-file=env/prod.json
 bash tool/archive_release.sh 1.0.0+2
+bash tool/verify_apk.sh --installed emulator-5554   # what is really installed
 ```
 
 Use `app-arm64-v8a-release.apk` for most phones.

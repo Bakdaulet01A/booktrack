@@ -77,3 +77,9 @@ Reported by Bakdaulet Absatarov:
 
 Cause and fix in `docs/release.md` (no INTERNET in the release manifest). The fixed build has not been checked on the emulator or a phone yet.
 
+## 2026-12-12 — fixed release build installed with `adb install -r`, Pixel 7 emulator
+
+Reported by Bakdaulet Absatarov: INTERNET `granted=true`, sign-in works. About: Version 1.0.0 (2), Mode real APIs, Build debug, Environment local, the three hosts correct.
+
+Checked afterwards with adb (22:08): the installed app was a debug build from `flutter run` at 22:03 (debuggable, Android Debug signer, versionCode 2), not the release APK — details in `docs/release.md`. So the sign-in result above was obtained with that debug build. The current release build (22:12) has not been installed or checked on the emulator yet.
+
