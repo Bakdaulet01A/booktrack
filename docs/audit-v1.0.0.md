@@ -1,0 +1,57 @@
+# Requirements audit after v1.0.0 and the plan for v1.1.0
+
+Date: 2026-12-13. Source of statuses: `docs/requirements.md` (each status from code, tests or a check reported by the developer).
+
+**63 requirements: Done 44 · Partial 14 · Planned 5.** Open: 19.
+
+## Open requirements — what exactly is missing
+
+| Req | Status | Missing | Type |
+|---|---|---|---|
+| R1 | Planned | `TEAM.md` has no partner, owners or reviewers (`_TBD_`); no team decisions | Organisational |
+| R2 | Planned | No pull requests and no partner reviews: all work went straight to `main` | Organisational |
+| R3 | Planned | `git shortlog -sn` shows one author (28 commits, Bakdaulet01A); a second contributor with ≥ 35 % does not exist | Organisational |
+| F1 | Partial | Four features exist with model, repository, ChangeNotifier, screens and tests; **an owner per feature** is missing (`_TBD_`) | Organisational |
+| R43 | Partial | Install of the release on a **physical** Android phone | Manual |
+| F17 | Partial | Physical phone over mobile data; `docs/screenshot_about_release.png` from that phone (the emulator screenshot 18 does not count) | Manual |
+| R44 | Partial | Checklist box 13 (physical phone) | Manual |
+| F16 | Partial | Same box 13; everything else is done | Manual |
+| F15 | Partial | v1.1.0 release with arm64 APK, changelog entry and version bump | Release |
+| R29 | Partial | Device check: sign in, close the app fully, reopen → opens signed in (widget tests only so far) | Manual |
+| F9 | Partial | Device check of the **library** offline view (last loaded list + error + Retry) and that Retry restores both catalogue and library; the catalogue part is seen (screenshot 16) | Manual |
+| R12 | Partial | A test that a notifier ignores an answer arriving after `dispose()` (e.g. leave Book Details while loading); manual check of fast navigation | Code + manual |
+| R25 | Partial | A screen that uses the value returned by `Navigator.pop` (e.g. Reading Progress returns the saved entry and the caller shows a SnackBar), with a `mounted` check after `await`; widget test | Code |
+| R27 | Partial | External links: no `url_launcher`; e.g. "Open in Open Library" on Book Details with a failure message; test | Code |
+| R36 | Partial | Proof that each named rule's test turns red when the rule is broken (break, run, restore; record in a doc) | Code + doc |
+| R38 | Partial | `docs/trace.md` with a real debug trace (log lines from one user action through `ApiClient`) | Doc |
+| R45 | Partial | README screenshots, team, decisions | Doc |
+| F14 | Planned | `docs/decisions.md`: 10–15 decisions, each with owner and rejected alternative | Doc |
+| F18 | Planned | README written for a stranger; 2-minute screen recording of the app | Doc + manual |
+
+## Plan for v1.1.0 (mandatory items first)
+
+### 1. Programme changes (code, with tests)
+1. **R25** — Reading Progress returns the saved entry; My Library / Book Details show "Saved: N of M pages" from the result; `if (!context.mounted) return;` after every `await` that touches context; widget test.
+2. **R27** — `url_launcher`: "Open in Open Library" on Book Details (`https://openlibrary.org{workKey}`), SnackBar if it cannot open; add to `docs/packages.md`; widget test with a fake launcher behind an interface.
+3. **R12** — test: dispose `BookDetailsModel` / `StatsModel` while a delayed fake is pending, then complete → no notify, no error.
+4. **R36** — for each named rule, break it once locally, record the failing test name, restore; table in `docs/rule-tests.md` (no commit of the broken code).
+5. Version `1.1.0+3`, CHANGELOG entry; rebuild with the same key, `tool/archive_release.sh 1.1.0+3`, `tool/verify_apk.sh`.
+
+### 2. Manual checks (by the developer; not to be marked without a report)
+1. **R43, F17, R44, F16** — install the v1.0.0 or v1.1.0 arm64 APK on a physical Android phone, mobile data (Wi-Fi off), sign in, search, add; About screenshot → `docs/screenshot_about_release.png`.
+2. **R29** — sign in, swipe the app away, reopen → home without login.
+3. **F9** — load My Library, airplane mode, pull to refresh → last list + error + Retry; network on → Retry restores catalogue and library.
+4. **R12** — open Book Details and go back at once, repeatedly; no error or crash.
+5. **F18** — 2-minute screen recording (login → search → add → progress → statistics → offline → About).
+
+### 3. Documentation
+1. **R38** — `docs/trace.md`: debug run, copy the `api` log lines of one search and one save.
+2. **F14** — `docs/decisions.md`: 10–15 real decisions already taken in this project (e.g. Provider, feature-first, one ApiClient per host, file cache only for the catalogue, `permission_handler` 12.0.3 pin, split-per-ABI, `verify_apk.sh`), each with the rejected alternative and the owner.
+3. **R45, F18** — README for a stranger: screenshots, install from Releases, run lines, architecture, tests, team, decisions link.
+
+### 4. Organisational (cannot be closed by code)
+- **R1, R2, R3, F1** need a partner and pull-request reviews. There is no partner in this project. Ask the instructor whether solo work is accepted and how these four are graded; until then they stay open. No team history will be invented.
+
+## Constraints kept
+- Tag `v1.0.0` and its APKs are not changed; v1.1.0 is a new version.
+- No physical-phone result is recorded without the developer's report.

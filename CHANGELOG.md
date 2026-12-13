@@ -2,7 +2,7 @@
 
 All notable changes to BookTrack. Versions follow `pubspec.yaml` (`name+build`).
 
-## [1.0.0+2] — 2026-12-12 (not published yet)
+## [1.0.0+2] — 2026-12-12
 
 First release candidate.
 

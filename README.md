@@ -2,7 +2,7 @@
 
 A university student finds a book in the Open Library catalogue, adds it to a personal library and tracks how many pages are read until it is finished.
 
-Final Project, Mobile Development. Version **1.0.0+2** — release candidate, built and signed locally, not published yet. Open Library (catalogue), MockAPI `entries` (library), DummyJSON (auth); `USE_FAKES=true` runs everything on deterministic fakes. 127 tests. Changes: `CHANGELOG.md`.
+Final Project, Mobile Development. Version **1.0.0+2** — [GitHub Release v1.0.0 — Milestone](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.0.0) (use `booktrack-v1.0.0-arm64-v8a-release.apk` on most phones). Open Library (catalogue), MockAPI `entries` (library), DummyJSON (auth); `USE_FAKES=true` runs everything on deterministic fakes. 127 tests. Changes: `CHANGELOG.md`.
 
 ## Run
 

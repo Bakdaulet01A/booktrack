@@ -2,11 +2,11 @@
 
 Status legend: **Done** — in code and checked (tests, analyzer); **Partial** — some parts done and checked; **Planned** — not built yet. Statuses change only after a check.
 
-Stage: Milestone v1.0.0+2 — signed release verified on the emulator (2026-12-12); GitHub Release v1.0.0 being published. No install on a physical phone yet.
+Stage: Milestone v1.0.0 published on GitHub Releases (2026-12-12), downloads verified (2026-12-13). Audit and the v1.1.0 plan: `docs/audit-v1.0.0.md`. No install on a physical phone yet.
 
 R1–R45 apply unchanged (Final Project brief, section 3). Their short titles below are taken from the Lab 2 requirement list as recorded in `lab2/docs/requirements.md`; the Lab 2 brief is the authoritative wording.
 
-**Count (2026-12-12): 63 requirements — Done 38 · Partial 19 · Planned 6.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
+**Count (2026-12-13): 63 requirements — Done 44 · Partial 14 · Planned 5.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
 
 ## R1–R45 (Lab 2, unchanged)
 
@@ -15,11 +15,11 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R1 | `TEAM.md`: owners, reviewers, backend, decisions | `TEAM.md` (owners `_TBD_` until the pair is formed) | Planned |
 | R2 | Pull requests reviewed by the partner | branch + PR per change | Planned |
 | R3 | `git shortlog -sn`, both ≥ 35 %; meaningful commit messages | — | Planned |
-| R4 | `CHANGELOG.md` matching the Releases | Keep a Changelog | Planned |
+| R4 | `CHANGELOG.md` matching the Releases | `CHANGELOG.md` (Keep a Changelog style); the 1.0.0+2 entry matches GitHub Release v1.0.0 | Done |
 | R5 | One `ApiClient` in `core/api` | one `ApiClient` class in `core/api`, one instance per host (Open Library, MockAPI, DummyJSON); headers, timeout and 401 hook tested | Done |
 | R6 | Sealed `ApiException` family, exhaustive switch to the UI | `api_exception.dart` (6 subclasses); exhaustive switch in `core/widgets/error_view.dart`, used by Explore and Login | Done |
 | R7 | Abstract repository + `Http…` + `Fake…` per resource (`failWith`, `delay`) | interface + `Http…` + `Fake…` for books, entries and auth; fakes have `failWith` and `delay`; `CachingBookRepository` wraps the Http catalogue | Done |
-| R8 | Real CRUD against the backend (POST 201, PUT, DELETE) | `HttpEntryRepository`: GET, POST (expects 201), PUT, DELETE (expects 200) — MockClient tests; a read-only GET against the real MockAPI on 2026-12-12; CRUD from the app against MockAPI not run yet | Partial |
+| R8 | Real CRUD against the backend (POST 201, PUT, DELETE) | `HttpEntryRepository`: GET, POST (expects 201), PUT, DELETE (expects 200) with MockClient tests; create, update and delete from the app against MockAPI confirmed by the server state (user, emulator, real mode, 2026-12-12, screenshots 13–15) | Done |
 | R9 | Token only where needed; models carry no token | only the DummyJSON client gets `SecureStore`; tests check no `Authorization` header to Open Library and MockAPI; `AuthUser` has no token | Done |
 | R10 | `package:http` only in `core/api`; `tool/check_layers.sh` empty | no `package:http` outside `core/api`; `tool/check_layers.sh` prints nothing | Done |
 | R11 | Request logging in debug only, no headers | `ApiClient._log`: method, path, status, time, debug only, never headers | Done |
@@ -30,22 +30,22 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R16 | Derived values as getters | `LibraryEntry.progress`, `pagesLeft`, `isFinished`; `LibraryModel.readingCount`, `visibleEntries`; `LibraryStats` | Done |
 | R17 | One `ChangeNotifier` per feature, repository via constructor | `AuthModel`, `SearchModel`, `LibraryModel`, `SettingsModel`, repository through the constructor | Done |
 | R18 | `select` for narrow rebuilds | `select` in `BookTrackApp` (appearance), `HomeShell` (reading badge), `ShelfFilter`, `ReadingProgressScreen` (saving), `SearchField` | Done |
-| R19 | Wiring only in `main.dart`; `USE_FAKES` switch | `main.dart` alone picks `_fakes()` or `_real()` by `Env.useFakes`; fake mode run by the user on the emulator; real mode builds (debug APK with `env/prod.json`) but is not run yet | Partial |
+| R19 | Wiring only in `main.dart`; `USE_FAKES` switch | `main.dart` alone picks `_fakes()` or `_real()` by `Env.useFakes`; both modes run by the user on the emulator (`docs/manual-checks.md`) | Done |
 | R20 | Settings model on prefs, loaded before `runApp` | `SettingsModel(prefs)`, prefs loaded before `runApp`; test `a changed appearance survives a restart` | Done |
 | R21 | Four states: loading, error, empty, data (+ offline banner) | `LoadingView`, `ErrorView`, `EmptyView`; Explore, My Library and Statistics have the four states (widget tests) | Done |
-| R22 | Search with debounce against the API, pull-to-refresh | 400 ms debounce, Open Library paging (`page`, `limit`, `fields`), pull-to-refresh; repository checked read-only against the real API (search pages 1 and 2); not yet used from the app against the real API | Partial |
-| R23 | Create / edit / delete with confirm; list updated from server answer | add, edit, delete with confirm, list changed only from the repository answer — run by the user in fake mode; against MockAPI from the app not yet | Partial |
+| R22 | Search with debounce against the API, pull-to-refresh | 400 ms debounce, Open Library paging (`page`, `limit`, `fields`), pull-to-refresh; search and paging in the app against the real API reported by the user (2026-12-12) | Done |
+| R23 | Create / edit / delete with confirm; list updated from server answer | add, edit, delete with confirm, list changed only from the repository answer; done in the app against MockAPI (user, emulator, real mode, 2026-12-12, screenshots 13–15) | Done |
 | R24 | Form with validation beside the field | Login and Reading Progress validate beside the field; cross-field rules in `progress_rules.dart` (tests) | Done |
 | R25 | Navigation returns results; `mounted` / `null` checks; `PopScope` | `PopScope` asks before discarding edits (widget test); Save pops with the saved entry; callers rely on `LibraryModel`, not the result | Partial |
 | R26 | Long action disabled while in flight (no double submit) | `BusyButton` on Sign in, Add, Save; `LibraryModel` refuses a second save in flight (test); photo button disabled while picking | Done |
 | R27 | Adaptive layout from 600 px; external links | `LayoutBuilder` at 600 px in the shell (rail), Explore, My Library, Book Details, Statistics; no external links yet | Partial |
 | R28 | Named routes, first route from stored token | `Routes` constants; first route from the stored token (widget tests `auth gate: …`) | Done |
-| R29 | Token in secure storage; app opens signed in after restart | DummyJSON token saved on login, sent only to `/auth/me`, cleared on sign out and on any 401 (widget test); the user checked login/logout in fake mode; real login not run in the app yet | Partial |
-| R30 | Catalogue file cache with `fromCache` flag and save time | `FileCache` (documents directory, `savedAt` in every file, broken file = miss) + `CachingBookRepository` (offline → saved page with its time); tests; not checked offline on a device | Partial |
+| R29 | Token in secure storage; app opens signed in after restart | DummyJSON token in secure storage, sent only to `/auth/me`, cleared on sign out and on any 401 (widget tests); real sign-in in the release reported by the user; reopening signed in after a restart is tested only in widget tests (`auth gate`), not reported on a device | Partial |
+| R30 | Catalogue file cache with `fromCache` flag and save time | `FileCache` (documents directory, `savedAt`, broken file = miss) + `CachingBookRepository`; tests; offline Explore with "Saved 12 Dec, 11:03" seen on the emulator (screenshot 16) | Done |
 | R31 | Device permission flow: every `PermissionStatus`, own dialog → settings | `DevicePhotoSource`: request at tap, every `PermissionStatus`, own dialog → `openAppSettings()`, cancel; checked by the user on the emulator (request, deny, permanent denial, Open settings, photo). iOS not built (Windows) | Done |
 | R32 | Files in documents dir, paths/settings in prefs, survive restart | photo copied to the documents directory, path and settings in prefs; the user saw photo, Dark mode and the Reading shelf kept after a restart | Done |
 | R33 | `docs/packages.md`; `pubspec.lock` committed | `docs/packages.md`; `pubspec.lock` committed | Done |
-| R34 | Folder structure `core/`, `features/<name>`, tests mirror `lib/`; `build()` ≤ 60 lines | `lib/core`, `lib/features/<name>`, `test/` mirrors `lib/`; longest `build()` 50 lines | Done |
+| R34 | Folder structure `core/`, `features/<name>`, tests mirror `lib/`; `build()` ≤ 60 lines | `lib/core`, `lib/features/<name>`, `test/` mirrors `lib/`; longest `build()` 54 lines (`entry_tile.dart`) | Done |
 | R35 | Tests run offline and green | 127 tests, offline; `00:09 +127: All tests passed!` (2026-12-12) | Done |
 | R36 | Every named rule has a red-if-broken test | rules with tests: page ≤ total, finished = all pages, rating needs a started book, notes ≤ 500, failed delete keeps the entry, one save at a time, stale search answer dropped; not yet checked red by breaking them | Partial |
 | R37 | `flutter analyze` 0, `dart format .` clean | `flutter analyze`: No issues found; `dart format .`: 0 changed (2026-12-12) | Done |
@@ -55,7 +55,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R41 | `env/dev.json`, `env/prod.json`, About shows env | `lib/core/env.dart` reads every define; `env/dev.json` (fakes), `env/prod.json` (real hosts); About shows mode, build (`kReleaseMode`), environment (`local (no env file)` without an env file) and hosts; `test/core/env_test.dart`; release `libapp.so` checked for ENV=prod by `tool/verify_apk.sh` | Done |
 | R42 | Own icon, splash, name, platform permissions | INTERNET and CAMERA in the release manifest (test guards them), iOS camera and photo-library strings; original icon, adaptive icon, splash incl. Android 12, name BookTrack; release installed and run on the emulator (screenshot 18) | Done |
 | R43 | `--obfuscate --split-debug-info`, symbols archived per version; install on a real phone | v1.0.0 built with `--obfuscate --split-debug-info=symbols/1.0.0+2`; symbols archived read-only in `release_archive/v1.0.0`; install on a real phone not done | Partial |
-| R44 | GitHub Releases with the arm64 APK; fourteen-box checklist | 14-box checklist in `docs/release.md`, 12 boxes done; tag, push and GitHub Release with the arm64 APK not done | Partial |
+| R44 | GitHub Releases with the arm64 APK; fourteen-box checklist | GitHub Release v1.0.0 published 2026-12-12 with the three signed APKs (arm64 included) and `SHA256SUMS`; downloads checked against the archive hashes (2026-12-13); 14-box checklist: 13 done, box 13 (physical phone) open | Partial |
 | R45 | README: what it is, screenshots, run lines, architecture, tests, team, decisions | README: what it is, run lines, checks, architecture, release; screenshots, team and decisions not yet | Partial |
 
 ## F1–F18 (Final Project, new or higher)
@@ -76,8 +76,8 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F12 | ≥ 15 green tests < 15 s offline; widget test per feature + auth gate | 127 tests offline; runner `00:09`, 13.9 s wall time with a warm build (2026-12-12; first run after `flutter clean` 00:13 / 23.8 s; earlier with idle Gradle daemons 15–16 s); widget tests for every feature and the auth gate | — | Done |
 | F13 | analyze 0, format clean, layer script empty, no `print`, no bare `!`, `build()` ≤ 60, no empty catch | analyze 0, format clean, layer script empty, no `print`, no `!`, longest `build()` 54 lines, no empty catch | — | Done |
 | F14 | `docs/decisions.md`: 10–15 decisions with owner and rejected alternative | — | — | Planned |
-| F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | v1.0.0+2 built, signed and archived; `CHANGELOG.md`; version bump — not published on GitHub Releases yet; v1.1.0 later | — | Partial |
-| F16 | Own applicationId, icon, splash, name; signed; obfuscated; symbols per version; 14-box checklist | own applicationId, icon, adaptive icon, splash, name; signed with own key; obfuscated; symbols per version; checklist 12 of 14 (`docs/release.md`) | — | Partial |
+| F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | v1.0.0 published on GitHub Releases with the arm64 APK, `CHANGELOG.md`, version 1.0.0+2; v1.1.0 not started | — | Partial |
+| F16 | Own applicationId, icon, splash, name; signed; obfuscated; symbols per version; 14-box checklist | own applicationId, icon, adaptive icon, splash, name; signed with own key; obfuscated; symbols per version; checklist 13 of 14 (`docs/release.md`), box 13 = physical phone | — | Partial |
 | F17 | Installed on a real phone over mobile data; About shows version/mode/env/host; `docs/screenshot_about_release.png` | About shows version, mode, build, environment and hosts — release 1.0.0 (4002) seen on the emulator (`docs/postman/18_release_v1.0.0_about.png`); install on a physical phone over mobile data and `docs/screenshot_about_release.png` not done | — | Partial |
 | F18 | README for a stranger + 2-minute screen recording | — | — | Planned |
 

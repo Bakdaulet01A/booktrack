@@ -94,11 +94,17 @@ Symbol hashes: `release_archive/v1.0.0/SHA256SUMS`.
 - [x] 11. APKs and debug symbols archived read-only with `SHA256SUMS`.
 - [x] 12. No secrets in git: `key.properties` and `*.jks` ignored, history scanned.
 - [ ] 13. Installed on a real Android phone over mobile data; About screenshot `docs/screenshot_about_release.png` (F17) — not done.
-- [ ] 14. Tag `v1.0.0`, push, GitHub Release with the three APKs, `SHA256SUMS` and release notes — in progress (2026-12-12).
+- [x] 14. Tag `v1.0.0`, push, GitHub Release with the three APKs, `SHA256SUMS` and release notes — published 2026-12-12.
 
 ## Emulator check of the release (2026-12-12)
 
 The archived x86_64 APK of the 22:12 build, installed on the Pixel 7 emulator (Android 14), passed `tool/verify_apk.sh --installed` and showed About 1.0.0 (4002), real APIs, release, prod (screenshot 18) — reported by the developer, see `docs/manual-checks.md`.
+
+## Published (2026-12-12)
+
+https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.0.0 — "BookTrack v1.0.0 — Milestone", not a draft or pre-release, tag `v1.0.0` → `a924698`. Assets: the three APKs and `SHA256SUMS` from `release_archive/v1.0.0` (plus GitHub's source archives). Debug symbols, keystore and `key.properties` are not published.
+
+Checked 2026-12-13: the page answers 200; every asset downloads; the downloaded `SHA256SUMS` is identical to the archive's; each downloaded APK matches its hash and passes `tool/verify_apk.sh` (not debuggable, INTERNET, BookTrack key, ENV=prod).
 
 ## Not done yet
 
