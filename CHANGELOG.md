@@ -2,6 +2,17 @@
 
 All notable changes to BookTrack. Versions follow `pubspec.yaml` (`name+build`).
 
+## [Unreleased] — towards 1.1.0
+
+### Added
+- "Open in Open Library" on Book Details, with a message and the link when no browser opens (R27).
+- After saving Reading Progress, My Library and Book Details confirm what was saved ("Saved: … — N of M pages") from the returned entry (R25).
+
+### Quality
+- Tests that answers arriving after a screen is closed are dropped (R12).
+- `tool/rule_mutations.py`: every named rule is broken once and must turn a test red; 17 of 17 do (`docs/rule-tests.md`, R36). Added tests for the 1–5 star range and the `TypeError` path of JSON parsing; the stale-search test now really orders the answers.
+- 150 offline tests.
+
 ## [1.0.0+2] — 2026-12-12
 
 First release candidate.

@@ -2,11 +2,11 @@
 
 Status legend: **Done** — in code and checked (tests, analyzer); **Partial** — some parts done and checked; **Planned** — not built yet. Statuses change only after a check.
 
-Stage: Milestone v1.0.0 published on GitHub Releases (2026-12-12), downloads verified (2026-12-13). Audit and the v1.1.0 plan: `docs/audit-v1.0.0.md`. No install on a physical phone yet.
+Stage: v1.1.0 in progress (2026-12-13): R12, R25, R27, R36 closed in code; not released. v1.0.0 published 2026-12-12. No install on a physical phone yet.
 
 R1–R45 apply unchanged (Final Project brief, section 3). Their short titles below are taken from the Lab 2 requirement list as recorded in `lab2/docs/requirements.md`; the Lab 2 brief is the authoritative wording.
 
-**Count (2026-12-13): 63 requirements — Done 44 · Partial 14 · Planned 5.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
+**Count (2026-12-13): 63 requirements — Done 47 · Partial 11 · Planned 5.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
 
 ## R1–R45 (Lab 2, unchanged)
 
@@ -23,7 +23,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R9 | Token only where needed; models carry no token | only the DummyJSON client gets `SecureStore`; tests check no `Authorization` header to Open Library and MockAPI; `AuthUser` has no token | Done |
 | R10 | `package:http` only in `core/api`; `tool/check_layers.sh` empty | no `package:http` outside `core/api`; `tool/check_layers.sh` prints nothing | Done |
 | R11 | Request logging in debug only, no headers | `ApiClient._log`: method, path, status, time, debug only, never headers | Done |
-| R12 | No late answers after dispose / stale requests dropped | generation counter in `SearchModel` (test `a late answer to an older query is dropped`); notifiers ignore answers after dispose; manual navigation check pending | Partial |
+| R12 | No late answers after dispose / stale requests dropped | generation counter in `SearchModel`; `_disposed` guard in every feature notifier; tests: a late older search answer is dropped, answers after `dispose()` are dropped for BookDetails, Search (incl. a pending debounce), Library, Stats and Profile models, and leaving Book Details while it loads raises no error; removing either guard turns these tests red (`docs/rule-tests.md`) | Done |
 | R13 | Immutable models, `copyWith`, `fromJson`/`toJson`, nested JSON | `Book` (search / work / cache JSON, `description` string or object), `LibraryEntry`; `copyWith`, round-trip tests | Done |
 | R14 | Safe JSON reading: `num` → int/double, nullable, no `!` | `json_read.dart`; `num` → `toInt`, nullable reads, no `!` | Done |
 | R15 | `FormatException` → `BadResponseException` with the field | `parseBody` turns `FormatException` / `TypeError` into `BadResponseException("entries: field \"title\" …")` and logs the field (tests for wrong type, missing field, wrong shape) | Done |
@@ -36,9 +36,9 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R22 | Search with debounce against the API, pull-to-refresh | 400 ms debounce, Open Library paging (`page`, `limit`, `fields`), pull-to-refresh; search and paging in the app against the real API reported by the user (2026-12-12) | Done |
 | R23 | Create / edit / delete with confirm; list updated from server answer | add, edit, delete with confirm, list changed only from the repository answer; done in the app against MockAPI (user, emulator, real mode, 2026-12-12, screenshots 13–15) | Done |
 | R24 | Form with validation beside the field | Login and Reading Progress validate beside the field; cross-field rules in `progress_rules.dart` (tests) | Done |
-| R25 | Navigation returns results; `mounted` / `null` checks; `PopScope` | `PopScope` asks before discarding edits (widget test); Save pops with the saved entry; callers rely on `LibraryModel`, not the result | Partial |
+| R25 | Navigation returns results; `mounted` / `null` checks; `PopScope` | Reading Progress pops with the saved entry; `openProgress` (My Library and Book Details) awaits it, checks `context.mounted` and shows "Saved: … — N of M pages"; Back, discard and a failed save return nothing (widget tests); `mounted` checks after every awaited call that uses context | Done |
 | R26 | Long action disabled while in flight (no double submit) | `BusyButton` on Sign in, Add, Save; `LibraryModel` refuses a second save in flight (test); photo button disabled while picking | Done |
-| R27 | Adaptive layout from 600 px; external links | `LayoutBuilder` at 600 px in the shell (rail), Explore, My Library, Book Details, Statistics; no external links yet | Partial |
+| R27 | Adaptive layout from 600 px; external links | "Open in Open Library" on Book Details → `https://openlibrary.org{workKey}` through `LinkOpener` (`url_launcher`, external browser); no browser or a platform error → SnackBar with the link; widget tests (opens the right link; failure message) and platform tests (true, false, exception) | Done |
 | R28 | Named routes, first route from stored token | `Routes` constants; first route from the stored token (widget tests `auth gate: …`) | Done |
 | R29 | Token in secure storage; app opens signed in after restart | DummyJSON token in secure storage, sent only to `/auth/me`, cleared on sign out and on any 401 (widget tests); real sign-in in the release reported by the user; reopening signed in after a restart is tested only in widget tests (`auth gate`), not reported on a device | Partial |
 | R30 | Catalogue file cache with `fromCache` flag and save time | `FileCache` (documents directory, `savedAt`, broken file = miss) + `CachingBookRepository`; tests; offline Explore with "Saved 12 Dec, 11:03" seen on the emulator (screenshot 16) | Done |
@@ -46,8 +46,8 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R32 | Files in documents dir, paths/settings in prefs, survive restart | photo copied to the documents directory, path and settings in prefs; the user saw photo, Dark mode and the Reading shelf kept after a restart | Done |
 | R33 | `docs/packages.md`; `pubspec.lock` committed | `docs/packages.md`; `pubspec.lock` committed | Done |
 | R34 | Folder structure `core/`, `features/<name>`, tests mirror `lib/`; `build()` ≤ 60 lines | `lib/core`, `lib/features/<name>`, `test/` mirrors `lib/`; longest `build()` 54 lines (`entry_tile.dart`) | Done |
-| R35 | Tests run offline and green | 127 tests, offline; `00:09 +127: All tests passed!` (2026-12-12) | Done |
-| R36 | Every named rule has a red-if-broken test | rules with tests: page ≤ total, finished = all pages, rating needs a started book, notes ≤ 500, failed delete keeps the entry, one save at a time, stale search answer dropped; not yet checked red by breaking them | Partial |
+| R35 | Tests run offline and green | 150 tests, offline; `00:08`–`00:12 +150: All tests passed!` (2026-12-13) | Done |
+| R36 | Every named rule has a red-if-broken test | `tool/rule_mutations.py` broke 17 named rules one at a time and restored them: 17 of 17 turned at least one test red, tree unchanged afterwards (`docs/rule-tests.md`, 2026-12-13); three gaps it found were fixed with new or stronger tests | Done |
 | R37 | `flutter analyze` 0, `dart format .` clean | `flutter analyze`: No issues found; `dart format .`: 0 changed (2026-12-12) | Done |
 | R38 | No `print()`; `log()` in debug; `docs/trace.md` with a real trace | no `print()`; `log()` only; `docs/trace.md` later | Partial |
 | R39 | Own applicationId, name, version | applicationId `com.bakdaulet.booktrack`, versionName `1.0.0`, versionCode 2 (+1000 × ABI in split APKs), label BookTrack — read from the signed APKs with `aapt2` (`docs/release.md`) | Done |
@@ -73,7 +73,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F9 | Catalogue offline from file cache with stale banner; honest offline collection view; retry restores both | catalogue: file cache + offline banner with the save time + Retry; collection: last loaded list + last error + Retry (widget tests); not checked offline on a device | OK | Partial |
 | F10 | Each `ApiException` → specific message (401, 404, 5xx, offline, bad response) | 401 → login; 404 → "no longer in the catalogue, Go back"; 5xx → message with the status + Retry; no connection → offline view; bad response → generic message and a `log()` with the field (tests) | 401: DummyJSON real, MockAPI via fake; 404: Open Library and MockAPI real; 5xx: fake | Done |
 | F11 | Runs end to end with `USE_FAKES=true`; deterministic fakes for every screen | `USE_FAKES=true` runs every screen on deterministic fakes; the user ran all eight screens this way on the emulator (`docs/manual-checks.md`) | — | Done |
-| F12 | ≥ 15 green tests < 15 s offline; widget test per feature + auth gate | 127 tests offline; runner `00:09`, 13.9 s wall time with a warm build (2026-12-12; first run after `flutter clean` 00:13 / 23.8 s; earlier with idle Gradle daemons 15–16 s); widget tests for every feature and the auth gate | — | Done |
+| F12 | ≥ 15 green tests < 15 s offline; widget test per feature + auth gate | 150 tests offline, widget tests for every feature and the auth gate; Flutter's own timer 00:08–00:12 in seven runs (2026-12-13), but the whole `flutter test` command took 13.9–17.7 s (about 4.7 s of it is tool start-up and compiling); under 15 s wall time is not reliable yet | — | Partial |
 | F13 | analyze 0, format clean, layer script empty, no `print`, no bare `!`, `build()` ≤ 60, no empty catch | analyze 0, format clean, layer script empty, no `print`, no `!`, longest `build()` 54 lines, no empty catch | — | Done |
 | F14 | `docs/decisions.md`: 10–15 decisions with owner and rejected alternative | — | — | Planned |
 | F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | v1.0.0 published on GitHub Releases with the arm64 APK, `CHANGELOG.md`, version 1.0.0+2; v1.1.0 not started | — | Partial |

@@ -55,3 +55,8 @@ Date: 2026-12-13. Source of statuses: `docs/requirements.md` (each status from c
 ## Constraints kept
 - Tag `v1.0.0` and its APKs are not changed; v1.1.0 is a new version.
 - No physical-phone result is recorded without the developer's report.
+
+## Progress towards v1.1.0 (2026-12-13)
+
+Closed in code with tests (not released yet): **R12, R25, R27, R36** — see `docs/requirements.md` and `docs/rule-tests.md`. **F12** moved from Done to Partial: with 150 tests the whole `flutter test` command takes 13.9–17.7 s (Flutter's timer 00:08–00:12).
+
