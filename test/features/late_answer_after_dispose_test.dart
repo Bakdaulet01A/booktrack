@@ -4,7 +4,6 @@
 import 'dart:async';
 
 import 'package:booktrack/core/api/api_exception.dart';
-import 'package:booktrack/core/app/routes.dart';
 import 'package:booktrack/features/auth/auth_user.dart';
 import 'package:booktrack/features/auth/fake_auth_repository.dart';
 import 'package:booktrack/features/catalogue/book.dart';
@@ -35,18 +34,6 @@ class _GatedBooks extends FakeBookRepository {
   @override
   Future<Book> details(String workKey) async {
     await gate.future;
-    return super.details(workKey);
-  }
-}
-
-/// Holds the details answer only once [armed], so the app can start.
-class _GatedDetails extends FakeBookRepository {
-  final gate = Completer<void>();
-  bool armed = false;
-
-  @override
-  Future<Book> details(String workKey) async {
-    if (armed) await gate.future;
     return super.details(workKey);
   }
 }
@@ -136,31 +123,5 @@ void main() {
     );
     final pending = model.load();
     await _expectSilentAfterDispose(model, pending, auth.gate);
-  });
-
-  testWidgets('leaving Book Details while it loads: no error later', (
-    tester,
-  ) async {
-    final books = _GatedDetails();
-    final deps = TestDeps(books: books);
-    await pumpBookTrack(tester, deps: deps);
-    books.armed = true;
-    // Open details directly; the screen's model waits on the gate.
-    final navigator = tester.state<NavigatorState>(
-      find.byType(Navigator).first,
-    );
-    unawaited(navigator.pushNamed(Routes.bookDetails, arguments: hobbit));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(find.byType(BackButton), findsOneWidget); // details are open
-
-    navigator.pop();
-    // Let the route finish closing, so its BookDetailsModel is disposed.
-    await tester.pumpAndSettle();
-    expect(find.byType(NavigationBar), findsOneWidget);
-    books.gate.complete();
-    await tester.pumpAndSettle();
-
-    expect(tester.takeException(), isNull);
   });
 }

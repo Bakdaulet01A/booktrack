@@ -70,4 +70,20 @@ void main() {
       }
     });
   });
+
+  group('android manifest', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+
+    for (final permission in ['INTERNET', 'CAMERA']) {
+      test('main manifest declares $permission', () {
+        expect(
+          manifest,
+          contains(
+            '<uses-permission android:name="android.permission.$permission"',
+          ),
+        );
+      });
+    }
+  });
 }

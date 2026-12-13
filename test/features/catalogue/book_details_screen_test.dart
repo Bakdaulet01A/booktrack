@@ -1,3 +1,9 @@
+import 'package:booktrack/features/catalogue/fake_book_repository.dart';
+import 'package:booktrack/features/catalogue/book.dart';
+import 'package:booktrack/core/app/routes.dart';
+
+import 'dart:async';
+
 import 'package:booktrack/features/library/fake_entry_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,4 +82,48 @@ void main() {
       );
     });
   });
+
+  testWidgets('leaving Book Details while it loads: no error later', (
+    tester,
+  ) async {
+    final books = _GatedDetails();
+    final deps = TestDeps(books: books);
+    await pumpBookTrack(tester, deps: deps);
+    books.armed = true;
+    // Open details directly; the screen's model waits on the gate.
+    // R12: the details answer arrives after the screen and its model are gone.
+    final navigator = tester.state<NavigatorState>(
+      find.byType(Navigator).first,
+    );
+    unawaited(
+      navigator.pushNamed(
+        Routes.bookDetails,
+        arguments: const Book(workKey: '/works/OL893415W', title: 'The Hobbit'),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(BackButton), findsOneWidget); // details are open
+
+    navigator.pop();
+    // Let the route finish closing, so its BookDetailsModel is disposed.
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+    books.gate.complete();
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
+}
+
+/// Holds the details answer only once [armed], so the app can start.
+class _GatedDetails extends FakeBookRepository {
+  final gate = Completer<void>();
+  bool armed = false;
+
+  @override
+  Future<Book> details(String workKey) async {
+    if (armed) await gate.future;
+    return super.details(workKey);
+  }
 }
