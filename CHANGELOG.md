@@ -12,6 +12,7 @@ All notable changes to BookTrack. Versions follow `pubspec.yaml` (`name+build`).
 - Tests that answers arriving after a screen is closed are dropped (R12).
 - `tool/rule_mutations.py`: every named rule is broken once and must turn a test red; 17 of 17 do (`docs/rule-tests.md`, R36). Added tests for the 1–5 star range and the `TypeError` path of JSON parsing; the stale-search test now really orders the answers.
 - 150 offline tests.
+- Fast exam suite: `flutter test --no-pub --tags exam test/exam_suite.dart` runs 25 of them (every feature, the auth gate, all 17 named rules) in one isolate, about 6 s, and fails on any network use (F12, `docs/test-suites.md`). `tool/rule_mutations.py --exam` checks the rules against it.
 
 ## [1.0.0+2] — 2026-12-12
 

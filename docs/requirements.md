@@ -2,11 +2,11 @@
 
 Status legend: **Done** — in code and checked (tests, analyzer); **Partial** — some parts done and checked; **Planned** — not built yet. Statuses change only after a check.
 
-Stage: v1.1.0 in progress (2026-12-13): R12, R25, R27, R36 closed in code; not released. v1.0.0 published 2026-12-12. No install on a physical phone yet.
+Stage: v1.1.0 in progress (2026-12-14): R12, R25, R27, R36 and F12 (exam suite) closed in code; not released. v1.0.0 published 2026-12-12. No install on a physical phone yet.
 
 R1–R45 apply unchanged (Final Project brief, section 3). Their short titles below are taken from the Lab 2 requirement list as recorded in `lab2/docs/requirements.md`; the Lab 2 brief is the authoritative wording.
 
-**Count (2026-12-13): 63 requirements — Done 47 · Partial 11 · Planned 5.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
+**Count (2026-12-14): 63 requirements — Done 48 · Partial 10 · Planned 5.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
 
 ## R1–R45 (Lab 2, unchanged)
 
@@ -73,7 +73,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F9 | Catalogue offline from file cache with stale banner; honest offline collection view; retry restores both | catalogue: file cache + offline banner with the save time + Retry; collection: last loaded list + last error + Retry (widget tests); not checked offline on a device | OK | Partial |
 | F10 | Each `ApiException` → specific message (401, 404, 5xx, offline, bad response) | 401 → login; 404 → "no longer in the catalogue, Go back"; 5xx → message with the status + Retry; no connection → offline view; bad response → generic message and a `log()` with the field (tests) | 401: DummyJSON real, MockAPI via fake; 404: Open Library and MockAPI real; 5xx: fake | Done |
 | F11 | Runs end to end with `USE_FAKES=true`; deterministic fakes for every screen | `USE_FAKES=true` runs every screen on deterministic fakes; the user ran all eight screens this way on the emulator (`docs/manual-checks.md`) | — | Done |
-| F12 | ≥ 15 green tests < 15 s offline; widget test per feature + auth gate | 150 tests offline, widget tests for every feature and the auth gate; Flutter's own timer 00:08–00:12 in seven runs (2026-12-13), but the whole `flutter test` command took 13.9–17.7 s (about 4.7 s of it is tool start-up and compiling); under 15 s wall time is not reliable yet | — | Partial |
+| F12 | ≥ 15 green tests < 15 s offline; widget test per feature + auth gate | Exam suite `flutter test --no-pub --tags exam test/exam_suite.dart`: 25 existing tests, widget tests for every feature and the auth gate, all 17 named rules caught (`docs/rule-tests-exam.md`), network blocked; whole command 6.1 / 6.4 / 6.3 s (2026-12-14). Full suite (150 tests): 12.3–12.6 s on 2026-12-14, 13.9–17.7 s on 2026-12-13, so not reliably under 15 s. The teacher has not said whether the limit covers the whole suite; if it does, F12 is Partial. Details: `docs/test-suites.md` | — | Done (exam suite) |
 | F13 | analyze 0, format clean, layer script empty, no `print`, no bare `!`, `build()` ≤ 60, no empty catch | analyze 0, format clean, layer script empty, no `print`, no `!`, longest `build()` 54 lines, no empty catch | — | Done |
 | F14 | `docs/decisions.md`: 10–15 decisions with owner and rejected alternative | — | — | Planned |
 | F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | v1.0.0 published on GitHub Releases with the arm64 APK, `CHANGELOG.md`, version 1.0.0+2; v1.1.0 not started | — | Partial |

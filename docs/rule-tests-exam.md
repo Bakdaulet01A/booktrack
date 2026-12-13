@@ -4,26 +4,26 @@ Run 2026-12-14 with `python -I tool/rule_mutations.py --exam`: each rule below w
 
 - Baseline before: `00:02 +25: All tests passed!`
 - After restoring: `00:02 +25: All tests passed!`; working tree unchanged: **yes**
-- Rules caught: **0 of 17**
+- Rules caught: **17 of 17**
 
 | # | Rule | Broken in | Tests that turned red |
 |---|---|---|---|
-| 1 | Current page is at most the total pages | `lib/features/library/progress_rules.dart` | **none — not caught** |
-| 2 | Current page cannot be negative | `lib/features/library/progress_rules.dart` | **none — not caught** |
-| 3 | A finished book has all pages read (validation) | `lib/features/library/progress_rules.dart` | **none — not caught** |
-| 4 | Total pages from 1 to 20000 | `lib/features/library/progress_rules.dart` | **none — not caught** |
-| 5 | Rating from 1 to 5 stars | `lib/features/library/progress_rules.dart` | **none — not caught** |
-| 6 | A rating needs a started book | `lib/features/library/progress_rules.dart` | **none — not caught** |
-| 7 | Notes at most 500 characters | `lib/features/library/progress_rules.dart` | **none — not caught** |
-| 8 | Start date is kept once set | `lib/features/library/progress_rules.dart` | **none — not caught** |
-| 9 | Unknown status from the server falls back to Want | `lib/features/library/library_entry.dart` | **none — not caught** |
-| 10 | One save at a time | `lib/features/library/library_model.dart` | **none — not caught** |
-| 11 | A failed delete keeps the entry | `lib/features/library/library_model.dart` | **none — not caught** |
-| 12 | A stale search answer is dropped | `lib/features/catalogue/search_model.dart` | **none — not caught** |
-| 13 | An answer after dispose() is dropped | `lib/features/catalogue/book_details_model.dart` | **none — not caught** |
-| 14 | Offline: saved catalogue page; other errors are not hidden | `lib/features/catalogue/caching_book_repository.dart` | **none — not caught** |
-| 15 | A 401 sends the user to login | `lib/core/api/api_client.dart` | **none — not caught** |
-| 16 | Wrong JSON types become BadResponseException | `lib/core/api/parse.dart` | **none — not caught** |
-| 17 | Release manifest declares INTERNET | `android/app/src/main/AndroidManifest.xml` | **none — not caught** |
+| 1 | Current page is at most the total pages | `lib/features/library/progress_rules.dart` | `progress rules currentPageError depends on the total and the status not above the total, whichever field was typed first`<br>`progress screen a page above the total shows the message under the field` |
+| 2 | Current page cannot be negative | `lib/features/library/progress_rules.dart` | `progress rules currentPageError depends on the total and the status required and not negative` |
+| 3 | A finished book has all pages read (validation) | `lib/features/library/progress_rules.dart` | `progress rules currentPageError depends on the total and the status a finished book has every page read` |
+| 4 | Total pages from 1 to 20000 | `lib/features/library/progress_rules.dart` | `progress rules total pages: optional, whole, in range` |
+| 5 | Rating from 1 to 5 stars | `lib/features/library/progress_rules.dart` | `progress rules a rating is from 1 to 5 stars` |
+| 6 | A rating needs a started book | `lib/features/library/progress_rules.dart` | `progress rules a rating needs a started book` |
+| 7 | Notes at most 500 characters | `lib/features/library/progress_rules.dart` | `progress rules notes are limited to 500 characters` |
+| 8 | Start date is kept once set | `lib/features/library/progress_rules.dart` | `progress rules apply sets the start and finish dates once` |
+| 9 | Unknown status from the server falls back to Want | `lib/features/library/library_entry.dart` | `library entry the generated seed row does not break the list` |
+| 10 | One save at a time | `lib/features/library/library_model.dart` | `library model a second save while one is in flight is refused` |
+| 11 | A failed delete keeps the entry | `lib/features/library/library_model.dart` | `library model a failed delete keeps the entry in the list` |
+| 12 | A stale search answer is dropped | `lib/features/catalogue/search_model.dart` | `search model a late answer to an older query is dropped` |
+| 13 | An answer after dispose() is dropped | `lib/features/catalogue/book_details_model.dart` | `late answer BookDetailsModel: details after dispose are dropped` |
+| 14 | Offline: saved catalogue page; other errors are not hidden | `lib/features/catalogue/caching_book_repository.dart` | `caching repository a server error is not hidden by the cache` |
+| 15 | A 401 sends the user to login | `lib/core/api/api_client.dart` | `api client 401 calls onUnauthorized, then throws`<br>`session expiry F3: a 401 from /auth/me clears the token and opens login` |
+| 16 | Wrong JSON types become BadResponseException | `lib/core/api/parse.dart` | `api client parseBody a TypeError (wrong JSON type in a cast) becomes BadResponseException` |
+| 17 | Release manifest declares INTERNET | `android/app/src/main/AndroidManifest.xml` | `env android manifest main manifest declares INTERNET` |
 
 Not mutated here: rules enforced only by layout or platform behaviour (adaptive breakpoints, permission dialogs) and the layer rules, which `tool/check_layers.sh` checks.

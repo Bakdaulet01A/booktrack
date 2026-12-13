@@ -4,6 +4,8 @@
 // `flutter test` does not run these tests twice.
 //
 // Run: flutter test --no-pub --tags exam test/exam_suite.dart
+import 'dart:io';
+
 import 'core/api/api_client_test.dart' as api_client;
 import 'core/env_test.dart' as env;
 import 'features/auth/login_screen_test.dart' as login_screen;
@@ -21,7 +23,15 @@ import 'features/profile/profile_screen_test.dart' as profile_screen;
 
 import 'package:flutter_test/flutter_test.dart';
 
+/// Any real HTTP connection fails the suite: the exam tests run offline.
+class _NoNetwork extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) =>
+      throw StateError('the exam suite must not use the network');
+}
+
 void main() {
+  setUpAll(() => HttpOverrides.global = _NoNetwork());
   group('api client', api_client.main);
   group('env', env.main);
   group('login screen', login_screen.main);

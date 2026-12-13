@@ -58,5 +58,5 @@ Date: 2026-12-13. Source of statuses: `docs/requirements.md` (each status from c
 
 ## Progress towards v1.1.0 (2026-12-13)
 
-Closed in code with tests (not released yet): **R12, R25, R27, R36** — see `docs/requirements.md` and `docs/rule-tests.md`. **F12** moved from Done to Partial: with 150 tests the whole `flutter test` command takes 13.9–17.7 s (Flutter's timer 00:08–00:12).
+Closed in code with tests (not released yet): **R12, R25, R27, R36** — see `docs/requirements.md` and `docs/rule-tests.md`. **F12** moved from Done to Partial: with 150 tests the whole `flutter test` command takes 13.9–17.7 s (Flutter's timer 00:08–00:12). On 2026-12-14 a fast exam suite of 25 existing tests met every F12 criterion in 6.1–6.4 s (`docs/test-suites.md`), so F12 is Done for the exam suite; the full suite is still not reliably under 15 s, and the teacher has not said which one the limit covers.
 

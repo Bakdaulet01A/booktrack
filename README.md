@@ -25,6 +25,14 @@ bash tool/check_layers.sh
 python -I tool/rule_mutations.py   # each named rule must turn a test red (about 5 min)
 ```
 
+Fast exam suite (25 of the 150 tests, every feature, the auth gate and all 17 named rules; about 6 s offline), in Windows PowerShell:
+
+```powershell
+flutter test --no-pub --tags exam test/exam_suite.dart
+```
+
+Timings of both suites: [docs/test-suites.md](docs/test-suites.md).
+
 ## Architecture
 
 - `lib/core/` — API client, sealed `ApiException`, JSON reads, secure store, theme, shared state widgets (reused from Lab 2).
@@ -33,7 +41,7 @@ python -I tool/rule_mutations.py   # each named rule must turn a test red (about
 - `lib/main.dart` — the only place that picks implementations; MultiProvider.
 - `test/` mirrors `lib/`.
 
-Docs: [Proposal](PROPOSAL.md) · [Team](TEAM.md) · [Requirements](docs/requirements.md) · [Plan](docs/plan.md) · [API tests](docs/api-tests.md) · [Packages](docs/packages.md)
+Docs: [Proposal](PROPOSAL.md) · [Team](TEAM.md) · [Requirements](docs/requirements.md) · [Plan](docs/plan.md) · [API tests](docs/api-tests.md) · [Packages](docs/packages.md) · [Test suites](docs/test-suites.md)
 
 ## Release
 
