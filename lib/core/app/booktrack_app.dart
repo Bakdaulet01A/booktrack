@@ -110,10 +110,12 @@ class _BookTrackAppState extends State<BookTrackApp> {
           child: const BookDetailsScreen(),
         ),
       ),
-      (Routes.progress, final LibraryEntry entry) => MaterialPageRoute(
-        settings: settings,
-        builder: (_) => ReadingProgressScreen(entry: entry),
-      ),
+      // Typed, so the caller receives the saved entry (R25).
+      (Routes.progress, final LibraryEntry entry) =>
+        MaterialPageRoute<LibraryEntry>(
+          settings: settings,
+          builder: (_) => ReadingProgressScreen(entry: entry),
+        ),
       _ => null,
     };
   }

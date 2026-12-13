@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/app/routes.dart';
 import '../../../core/widgets/book_cover.dart';
 import '../../../core/widgets/busy_button.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../library/library_entry.dart';
 import '../../library/library_model.dart';
+import '../../library/progress_navigation.dart';
 import '../book.dart';
 
 /// Cover beside the text from 600 px, above it on phones (F6).
@@ -122,8 +122,7 @@ class _LibraryAction extends StatelessWidget {
     final entry = library.entryFor(book.workKey);
     if (entry != null) {
       return FilledButton.tonalIcon(
-        onPressed: () =>
-            Navigator.pushNamed(context, Routes.progress, arguments: entry),
+        onPressed: () => openProgress(context, entry),
         icon: const Icon(Icons.edit_note_rounded),
         label: const Text('In your library · Update progress'),
       );
