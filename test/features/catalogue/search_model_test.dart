@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:booktrack/core/api/api_exception.dart';
 import 'package:booktrack/core/list_status.dart';
+import 'package:booktrack/features/catalogue/book.dart';
 import 'package:booktrack/features/catalogue/fake_book_repository.dart';
 import 'package:booktrack/features/catalogue/search_model.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -77,15 +80,32 @@ void main() {
   });
 
   test('a late answer to an older query is dropped', () async {
-    final delayed = FakeBookRepository(delay: const Duration(milliseconds: 30));
-    final racing = SearchModel(delayed, debounce: Duration.zero);
+    final slow = _OrderedRepository();
+    final racing = SearchModel(slow, debounce: Duration.zero);
     addTearDown(racing.dispose);
 
     final first = racing.search('dune');
     final second = racing.search('hobbit');
-    await Future.wait([first, second]);
+    // The newer query answers first, the older one last.
+    slow.release('hobbit');
+    await second;
+    slow.release('dune');
+    await first;
 
     expect(racing.query, 'hobbit');
     expect(racing.books.single.title, 'The Hobbit');
   });
+}
+
+/// Answers each query only when the test releases it.
+class _OrderedRepository extends FakeBookRepository {
+  final _gates = <String, Completer<void>>{};
+
+  void release(String query) => _gates[query]!.complete();
+
+  @override
+  Future<BookPage> search(String query, {int page = 1, int limit = 20}) async {
+    await (_gates[query] = Completer<void>()).future;
+    return super.search(query, page: page, limit: limit);
+  }
 }
