@@ -8,6 +8,7 @@ import '../../library/library_entry.dart';
 import '../../library/library_model.dart';
 import '../../library/progress_navigation.dart';
 import '../book.dart';
+import 'open_in_catalogue.dart';
 
 /// Cover beside the text from 600 px, above it on phones (F6).
 class BookDetailsBody extends StatelessWidget {
@@ -69,7 +70,9 @@ class _BookInfo extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         _LibraryAction(book: book),
-        const SizedBox(height: 20),
+        const SizedBox(height: 4),
+        OpenInCatalogue(book: book),
+        const SizedBox(height: 12),
         if (book.subjects.isNotEmpty)
           Wrap(
             spacing: 6,

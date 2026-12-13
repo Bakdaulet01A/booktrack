@@ -7,6 +7,7 @@ import 'core/api/api_client.dart';
 import 'core/api/session.dart';
 import 'core/app/booktrack_app.dart';
 import 'core/env.dart';
+import 'core/links/link_opener.dart';
 import 'core/storage/file_cache.dart';
 import 'core/storage/photo_store.dart';
 import 'core/storage/secure_store.dart';
@@ -53,6 +54,7 @@ Future<void> main() async {
         Provider<AuthRepository>.value(value: repositories.auth),
         Provider<PhotoSource>.value(value: DevicePhotoSource()),
         Provider<PhotoStore>.value(value: const PhotoStore()),
+        Provider<LinkOpener>.value(value: const BrowserLinkOpener()),
         ChangeNotifierProvider.value(value: session),
         ChangeNotifierProvider.value(value: auth),
         ChangeNotifierProvider(create: (_) => SettingsModel(prefs)),

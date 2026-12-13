@@ -1,4 +1,5 @@
 import 'package:booktrack/core/api/session.dart';
+import 'package:booktrack/core/links/link_opener.dart';
 import 'package:booktrack/core/app/booktrack_app.dart';
 import 'package:booktrack/core/storage/photo_store.dart';
 import 'package:booktrack/features/auth/auth_model.dart';
@@ -43,6 +44,7 @@ class TestDeps {
   final store = MemorySecureStore();
   final photos = FakePhotoSource();
   final session = Session();
+  final links = FakeLinkOpener();
   late SharedPreferences prefs;
 }
 
@@ -82,6 +84,7 @@ Future<TestDeps> pumpBookTrack(
           Provider<AuthRepository>.value(value: d.auth),
           Provider<PhotoSource>.value(value: d.photos),
           Provider<PhotoStore>.value(value: FakePhotoStore()),
+          Provider<LinkOpener>.value(value: d.links),
           ChangeNotifierProvider.value(value: d.session),
           ChangeNotifierProvider(create: (_) => AuthModel(d.auth, d.store)),
           ChangeNotifierProvider(create: (_) => SettingsModel(d.prefs)),
@@ -101,4 +104,18 @@ Future<void> openTab(WidgetTester tester, String label) async {
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
   );
   await tester.pumpAndSettle();
+}
+
+/// Records the links instead of starting a browser.
+class FakeLinkOpener implements LinkOpener {
+  final opened = <Uri>[];
+
+  /// What `open` answers; false simulates "no browser".
+  bool succeeds = true;
+
+  @override
+  Future<bool> open(Uri uri) async {
+    opened.add(uri);
+    return succeeds;
+  }
 }

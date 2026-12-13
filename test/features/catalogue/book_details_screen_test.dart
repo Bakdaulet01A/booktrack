@@ -42,4 +42,38 @@ void main() {
     );
     expect(cover.dx, greaterThan(200));
   });
+
+  group('R27: Open in Open Library', () {
+    testWidgets('opens the work page of the book', (tester) async {
+      final deps = await pumpBookTrack(tester);
+      await openFromSearch(tester, 'hobbit');
+
+      await tester.ensureVisible(find.text('Open in Open Library'));
+      await tester.tap(find.text('Open in Open Library'));
+      await tester.pumpAndSettle();
+
+      expect(deps.links.opened, [
+        Uri.parse('https://openlibrary.org/works/OL893415W'),
+      ]);
+      expect(find.textContaining('Could not open'), findsNothing);
+    });
+
+    testWidgets('no browser: a message with the link', (tester) async {
+      final deps = TestDeps()..links.succeeds = false;
+      await pumpBookTrack(tester, deps: deps);
+      await openFromSearch(tester, 'hobbit');
+
+      await tester.ensureVisible(find.text('Open in Open Library'));
+      await tester.tap(find.text('Open in Open Library'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'Could not open the browser. '
+          'Link: https://openlibrary.org/works/OL893415W',
+        ),
+        findsOneWidget,
+      );
+    });
+  });
 }

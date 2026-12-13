@@ -11,6 +11,7 @@
 
 | `image_picker` | camera and gallery for the profile photo (R31) |
 | `permission_handler` **12.0.3 (pinned)** | the camera permission flow: every `PermissionStatus`, `openAppSettings()` (R31) |
+| `url_launcher` 6.3.3 | "Open in Open Library" on Book Details (R27), behind `LinkOpener`; the Android plugin compiles with Flutter's default compile SDK, so no SDK change |
 
 Dev: `flutter_test`, `flutter_lints`.
 
@@ -21,3 +22,5 @@ Dev: `flutter_test`, `flutter_lints`.
 12.0.3 depends on `permission_handler_android` ^13.0.0 → 13.0.1 (`compileSdkVersion 35`), which builds against SDK 36 without touching the SDK, Gradle or AGP. The API the app uses (`Permission.camera.request()`, `PermissionStatus` values, `openAppSettings()`) is the same. Checked on 2026-12-12: `flutter analyze` clean, 88 tests green, `flutter build apk --debug --dart-define=USE_FAKES=true` built `app-debug.apk`. Upgrade again when the project moves to compile SDK 37.
 
 `pubspec.lock` is committed.
+
+Dev only: `url_launcher_platform_interface`, `plugin_platform_interface` — replace the platform in `test/core/links/link_opener_test.dart`.
