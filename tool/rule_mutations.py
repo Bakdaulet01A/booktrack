@@ -67,7 +67,7 @@ def run_tests():
                          capture_output=True, text=True, encoding='utf-8',
                          errors='replace').stdout
     failed = sorted({m.group(1).strip() for m in
-                     re.finditer(r'^\d\d:\d\d \+\d+(?: ~\d+)? -\d+: .*?\.dart: (.*) \[E\]$', out, re.M)})
+                     re.finditer(r'^\d\d:\d\d \+\d+(?: ~\d+)? -\d+: (?:.*?\.dart: )?(.*) \[E\]$', out, re.M)})
     summary = out.strip().splitlines()[-1] if out.strip() else ''
     return failed, summary
 
