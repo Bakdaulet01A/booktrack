@@ -46,6 +46,14 @@ void main() {
     expect(ProgressRules.ratingError(null, ReadingStatus.want), isNull);
   });
 
+  test('a rating is from 1 to 5 stars', () {
+    const outside = 'From 1 to 5 stars';
+    expect(ProgressRules.ratingError(0, ReadingStatus.reading), outside);
+    expect(ProgressRules.ratingError(6, ReadingStatus.finished), outside);
+    expect(ProgressRules.ratingError(1, ReadingStatus.reading), isNull);
+    expect(ProgressRules.ratingError(5, ReadingStatus.finished), isNull);
+  });
+
   test('notes are limited to 500 characters', () {
     expect(ProgressRules.notesError('a' * 500), isNull);
     expect(ProgressRules.notesError('a' * 501), 'At most 500 characters');
