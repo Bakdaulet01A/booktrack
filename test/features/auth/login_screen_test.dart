@@ -42,7 +42,7 @@ void main() {
 
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(deps.store.token, FakeAuthRepository.token);
-  });
+  }, tags: 'exam');
 
   testWidgets('auth gate: a stored session opens home; sign out asks', (
     tester,
@@ -58,5 +58,5 @@ void main() {
 
     expect(find.text('Sign in'), findsOneWidget);
     expect(deps.store.token, isNull);
-  });
+  }, tags: 'exam');
 }

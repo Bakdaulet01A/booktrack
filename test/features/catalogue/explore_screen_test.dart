@@ -82,7 +82,7 @@ void main() {
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
     expect(find.text('The Hobbit'), findsOneWidget);
-  });
+  }, tags: 'exam');
 
   testWidgets('offline: saved results with the save time and Retry', (
     tester,

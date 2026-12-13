@@ -49,7 +49,7 @@ void main() {
 
     expect(error, isA<ServerException>());
     expect(model.entries.map((e) => e.id), contains('1'));
-  });
+  }, tags: 'exam');
 
   test('the filter shows one status without changing the list', () async {
     final model = LibraryModel(FakeEntryRepository());
@@ -96,5 +96,5 @@ void main() {
     expect(second, LibraryModel.busy);
     expect(await first, isNull);
     expect(model.entries.map((e) => e.id), ['2', '3']);
-  });
+  }, tags: 'exam');
 }

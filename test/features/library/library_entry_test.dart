@@ -49,7 +49,7 @@ void main() {
     expect(entry.status, ReadingStatus.want);
     expect(entry.rating, isNull, reason: 'rating is 1-5');
     expect(entry.startedAt, isNull);
-  });
+  }, tags: 'exam');
 
   test('progress and pages left are derived from the pages', () {
     final entry = LibraryEntry.fromJson(created);

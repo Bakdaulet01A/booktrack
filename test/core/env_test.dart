@@ -83,7 +83,7 @@ void main() {
             '<uses-permission android:name="android.permission.$permission"',
           ),
         );
-      });
+      }, tags: 'exam');
     }
   });
 }

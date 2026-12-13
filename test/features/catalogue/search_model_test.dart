@@ -94,7 +94,7 @@ void main() {
 
     expect(racing.query, 'hobbit');
     expect(racing.books.single.title, 'The Hobbit');
-  });
+  }, tags: 'exam');
 }
 
 /// Answers each query only when the test releases it.

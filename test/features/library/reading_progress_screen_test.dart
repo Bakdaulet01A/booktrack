@@ -26,7 +26,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('At most 310 pages'), findsOneWidget);
-  });
+  }, tags: 'exam');
 
   testWidgets('save updates the library and goes back', (tester) async {
     final deps = await pumpBookTrack(tester);

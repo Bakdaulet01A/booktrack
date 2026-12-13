@@ -113,7 +113,7 @@ void main() {
 
     await expectLater(api.get('/x'), throwsA(isA<UnauthorizedException>()));
     expect(calls, 1);
-  });
+  }, tags: 'exam');
 
   test('no answer within the timeout is NoConnectionException', () {
     final api = ApiClient(
@@ -157,6 +157,7 @@ void main() {
           ),
         );
       },
+      tags: 'exam',
     );
 
     test('asObject / asObjectList reject other shapes', () {

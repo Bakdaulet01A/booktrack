@@ -34,5 +34,5 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(NavigationBar), findsNothing);
-  });
+  }, tags: 'exam');
 }

@@ -14,12 +14,12 @@ void main() {
     test('required and not negative', () {
       expect(check('', '', ReadingStatus.reading), 'Enter the page you are on');
       expect(check('-1', '', ReadingStatus.reading), 'Cannot be negative');
-    });
+    }, tags: 'exam');
 
     test('not above the total, whichever field was typed first', () {
       expect(check('400', '310', ReadingStatus.reading), 'At most 310 pages');
       expect(check('310', '400', ReadingStatus.reading), isNull);
-    });
+    }, tags: 'exam');
 
     test('a finished book has every page read', () {
       expect(
@@ -28,14 +28,14 @@ void main() {
       );
       expect(check('310', '310', ReadingStatus.finished), isNull);
       expect(check('5', '', ReadingStatus.finished), isNull);
-    });
+    }, tags: 'exam');
   });
 
   test('total pages: optional, whole, in range', () {
     expect(ProgressRules.totalPagesError(''), isNull);
     expect(ProgressRules.totalPagesError('abc'), 'Enter a whole number');
     expect(ProgressRules.totalPagesError('0'), 'From 1 to 20000');
-  });
+  }, tags: 'exam');
 
   test('a rating needs a started book', () {
     expect(
@@ -44,7 +44,7 @@ void main() {
     );
     expect(ProgressRules.ratingError(4, ReadingStatus.reading), isNull);
     expect(ProgressRules.ratingError(null, ReadingStatus.want), isNull);
-  });
+  }, tags: 'exam');
 
   test('a rating is from 1 to 5 stars', () {
     const outside = 'From 1 to 5 stars';
@@ -52,12 +52,12 @@ void main() {
     expect(ProgressRules.ratingError(6, ReadingStatus.finished), outside);
     expect(ProgressRules.ratingError(1, ReadingStatus.reading), isNull);
     expect(ProgressRules.ratingError(5, ReadingStatus.finished), isNull);
-  });
+  }, tags: 'exam');
 
   test('notes are limited to 500 characters', () {
     expect(ProgressRules.notesError('a' * 500), isNull);
     expect(ProgressRules.notesError('a' * 501), 'At most 500 characters');
-  });
+  }, tags: 'exam');
 
   test('apply sets the start and finish dates once', () {
     const entry = LibraryEntry(id: '1', workKey: '/works/OL1W', title: 'X');
@@ -87,5 +87,5 @@ void main() {
     expect(finished.startedAt, DateTime(2026, 12, 12));
     expect(finished.finishedAt, DateTime(2026, 12, 20));
     expect(finished.rating, 5);
-  });
+  }, tags: 'exam');
 }

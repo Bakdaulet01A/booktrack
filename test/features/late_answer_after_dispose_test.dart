@@ -80,7 +80,7 @@ void main() {
     final model = BookDetailsModel(books, hobbit);
     final pending = model.load();
     await _expectSilentAfterDispose(model, pending, books.gate);
-  });
+  }, tags: 'exam');
 
   test('SearchModel: a search answer after dispose is dropped', () async {
     final books = _GatedBooks();

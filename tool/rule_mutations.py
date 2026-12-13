@@ -2,7 +2,8 @@
 tests turn red, then restore the file. The working tree must be unchanged
 at the end (checked with `git diff --quiet`).
 
-Run: python -I tool/rule_mutations.py   (writes docs/rule-tests.md)
+Run: python -I tool/rule_mutations.py          (whole suite, writes docs/rule-tests.md)
+     python -I tool/rule_mutations.py --exam   (exam suite, writes docs/rule-tests-exam.md)
 """
 import datetime
 import re
@@ -56,8 +57,13 @@ MUTATIONS = [
 ]
 
 
+EXAM = '--exam' in sys.argv
+COMMAND = ('flutter test --no-pub --tags exam test/exam_suite.dart' if EXAM
+           else 'flutter test --no-pub')
+
+
 def run_tests():
-    out = subprocess.run('flutter test --no-pub', shell=True, cwd=ROOT,
+    out = subprocess.run(COMMAND, shell=True, cwd=ROOT,
                          capture_output=True, text=True, encoding='utf-8',
                          errors='replace').stdout
     failed = sorted({m.group(1).strip() for m in
@@ -98,9 +104,11 @@ def write_doc(rows, base, after, clean):
     today = datetime.date.today().isoformat()
     caught = sum(1 for r in rows if r[2])
     lines = [
-        '# Rule tests turn red when the rule is broken (R36)', '',
-        f'Run {today} with `python -I tool/rule_mutations.py`: each rule below was broken '
-        'on its own in the working copy, the whole suite ran (`flutter test`), the failing '
+        '# Rule tests turn red when the rule is broken (R36'
+        + (', exam suite only)' if EXAM else ')'), '',
+        f'Run {today} with `python -I tool/rule_mutations.py{" --exam" if EXAM else ""}`: '
+        'each rule below was broken '
+        f'on its own in the working copy, `{COMMAND}` ran, the failing '
         'tests were recorded, and the file was restored byte for byte. Nothing broken was committed.', '',
         f'- Baseline before: `{base}`',
         f'- After restoring: `{after}`; working tree unchanged: **{"yes" if clean else "NO"}**',
@@ -113,7 +121,8 @@ def write_doc(rows, base, after, clean):
     lines += ['', 'Not mutated here: rules enforced only by layout or platform behaviour '
               '(adaptive breakpoints, permission dialogs) and the layer rules, which '
               '`tool/check_layers.sh` checks.', '']
-    (ROOT / 'docs/rule-tests.md').write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+    out = 'docs/rule-tests-exam.md' if EXAM else 'docs/rule-tests.md'
+    (ROOT / out).write_text('\n'.join(lines), encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

@@ -16,7 +16,7 @@ void main() {
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.themeMode, ThemeMode.dark);
     expect(deps.prefs.getString('appearance'), 'dark');
-  });
+  }, tags: 'exam');
 
   testWidgets('a blocked camera explains and opens the settings', (
     tester,

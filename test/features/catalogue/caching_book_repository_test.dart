@@ -51,7 +51,7 @@ void main() {
     network.failWith = const ServerException(503);
 
     expect(repository.search('hobbit'), throwsA(isA<ServerException>()));
-  });
+  }, tags: 'exam');
 
   test('details come from the cache when offline', () async {
     await repository.details('/works/OL893415W');

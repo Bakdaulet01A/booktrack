@@ -23,7 +23,7 @@ void main() {
 
     expect(find.text('Fantastic Mr Fox'), findsOneWidget);
     expect(find.text('The Hobbit'), findsNothing);
-  });
+  }, tags: 'exam');
 
   testWidgets('delete asks first; Cancel keeps, Remove deletes', (
     tester,
