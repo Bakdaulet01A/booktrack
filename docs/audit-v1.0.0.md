@@ -60,3 +60,33 @@ Date: 2026-12-13. Source of statuses: `docs/requirements.md` (each status from c
 
 Closed in code with tests (not released yet): **R12, R25, R27, R36** — see `docs/requirements.md` and `docs/rule-tests.md`. **F12** moved from Done to Partial: with 150 tests the whole `flutter test` command takes 13.9–17.7 s (Flutter's timer 00:08–00:12). On 2026-12-14 a fast exam suite of 25 existing tests met every F12 criterion in 6.1–6.4 s (`docs/test-suites.md`), so F12 is Done for the exam suite; the full suite is still not reliably under 15 s, and the teacher has not said which one the limit covers.
 
+
+## Re-audit of all 63 requirements (2026-12-15)
+
+**Done 53 · Partial 7 · Planned 3** (was Done 48 · Partial 10 · Planned 5 on 2026-12-14). Every row of `docs/requirements.md` was read again; statuses changed only where new evidence exists.
+
+Changed today:
+
+| Req | Was | Now | Evidence |
+|---|---|---|---|
+| R29 | Partial | Done | reopening signed in after a full close confirmed by the user on the emulator (`docs/manual-checks.md`) |
+| F9 | Partial | Done | My Library offline with the last list, error and Retry; Retry online restores it (screenshots 21–22); Explore offline earlier (screenshot 16) |
+| R38 | Partial | Done | `docs/trace.md`: real output of a planted crash, restored |
+| F14 | Planned | Done | `docs/decisions.md`: 15 decisions with owner, rejected alternative and reason |
+| R45 | Partial | Done | README with screenshots, run lines, architecture, tests, team, decisions |
+| F18 | Planned | Partial | README for a stranger; no 2-minute screen recording |
+
+R25 and R27 stay Done; the emulator checks (screenshots 19, 20) were added to their evidence.
+
+Re-checked mechanically today: `flutter analyze` no issues; `dart format` 0 changed (105 files); `tool/check_layers.sh` empty; no `print(` and no empty `catch` in `lib/`; no bare `!`; longest `build()` about 53–54 lines (`entry_tile.dart`); full suite `00:24 +150: All tests passed!` (Flutter's timer; this run came right after `flutter analyze`, slower than the 00:08–00:12 measured before); exam suite `00:05 +25: All tests passed!`.
+
+Still open:
+
+| Req | Status | What is missing | Who can close it |
+|---|---|---|---|
+| R1, R2, R3 | Planned | a partner: owners and reviewers in `TEAM.md`, reviewed pull requests, both authors ≥ 35 % | organisational (partner not assigned) |
+| F1 | Partial | one named owner per feature | organisational |
+| R43, F17 | Partial | install on a physical phone over mobile data; `docs/screenshot_about_release.png` | the developer, with a phone |
+| R44, F16 | Partial | box 13 of the release checklist (physical phone) | the developer, with a phone |
+| F15 | Partial | release v1.1.0 (version bump, build, GitHub Release) | the developer, when 1.1.0 is cut |
+| F18 | Partial | the 2-minute screen recording | the developer |

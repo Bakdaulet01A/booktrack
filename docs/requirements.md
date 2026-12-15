@@ -2,11 +2,11 @@
 
 Status legend: **Done** — in code and checked (tests, analyzer); **Partial** — some parts done and checked; **Planned** — not built yet. Statuses change only after a check.
 
-Stage: v1.1.0 in progress (2026-12-14): R12, R25, R27, R36 and F12 (exam suite) closed in code; not released. v1.0.0 published 2026-12-12. No install on a physical phone yet.
+Stage: v1.1.0 in progress (2026-12-15): R12, R25, R27, R36, F12 (exam suite) closed in code; R29 and F9 checked on the emulator; R38, F14, R45 documented; not released. Re-audit: `docs/audit-v1.0.0.md`. v1.0.0 published 2026-12-12. No install on a physical phone yet.
 
 R1–R45 apply unchanged (Final Project brief, section 3). Their short titles below are taken from the Lab 2 requirement list as recorded in `lab2/docs/requirements.md`; the Lab 2 brief is the authoritative wording.
 
-**Count (2026-12-14): 63 requirements — Done 48 · Partial 10 · Planned 5.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
+**Count (2026-12-15): 63 requirements — Done 53 · Partial 7 · Planned 3.** (The earlier 21 + 23 + 18 = 62 missed F17, whose status read "Planned (needs an Android phone)".)
 
 ## R1–R45 (Lab 2, unchanged)
 
@@ -56,7 +56,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | R42 | Own icon, splash, name, platform permissions | INTERNET and CAMERA in the release manifest (test guards them), iOS camera and photo-library strings; original icon, adaptive icon, splash incl. Android 12, name BookTrack; release installed and run on the emulator (screenshot 18) | Done |
 | R43 | `--obfuscate --split-debug-info`, symbols archived per version; install on a real phone | v1.0.0 built with `--obfuscate --split-debug-info=symbols/1.0.0+2`; symbols archived read-only in `release_archive/v1.0.0`; install on a real phone not done | Partial |
 | R44 | GitHub Releases with the arm64 APK; fourteen-box checklist | GitHub Release v1.0.0 published 2026-12-12 with the three signed APKs (arm64 included) and `SHA256SUMS`; downloads checked against the archive hashes (2026-12-13); 14-box checklist: 13 done, box 13 (physical phone) open | Partial |
-| R45 | README: what it is, screenshots, run lines, architecture, tests, team, decisions | README: what it is, run lines, checks, architecture, release; screenshots, team and decisions not yet | Partial |
+| R45 | README: what it is, screenshots, run lines, architecture, tests, team, decisions | README: what it is, four app screenshots (Explore offline, My Library after saving, My Library offline, About of the release), install and run lines, services, tests and the exam suite, architecture, team (one member, partner not assigned), link to `docs/decisions.md`, release, what is not done | Done |
 
 ## F1–F18 (Final Project, new or higher)
 
@@ -79,7 +79,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | v1.0.0 published on GitHub Releases with the arm64 APK, `CHANGELOG.md`, version 1.0.0+2; v1.1.0 not started | — | Partial |
 | F16 | Own applicationId, icon, splash, name; signed; obfuscated; symbols per version; 14-box checklist | own applicationId, icon, adaptive icon, splash, name; signed with own key; obfuscated; symbols per version; checklist 13 of 14 (`docs/release.md`), box 13 = physical phone | — | Partial |
 | F17 | Installed on a real phone over mobile data; About shows version/mode/env/host; `docs/screenshot_about_release.png` | About shows version, mode, build, environment and hosts — release 1.0.0 (4002) seen on the emulator (`docs/postman/18_release_v1.0.0_about.png`); install on a physical phone over mobile data and `docs/screenshot_about_release.png` not done | — | Partial |
-| F18 | README for a stranger + 2-minute screen recording | — | — | Planned |
+| F18 | README for a stranger + 2-minute screen recording | README written for a stranger (what it does, install the APK, demo account, run, services, tests, limits); the 2-minute screen recording is not made | — | Partial |
 
 ## API checks in Postman (2026-12-11)
 
