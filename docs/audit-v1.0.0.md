@@ -97,14 +97,13 @@ GitHub Release v1.1.0 published and its downloads verified (`docs/release.md`); 
 
 ## Final audit before hand-in (2026-12-15)
 
-63 requirements: **Done 54 · Partial 6 · Planned 3**. Not Done: R1, R2, R3, R43, R44, F1, F16, F17, F18.
+63 requirements: **Done 55 · Partial 5 · Planned 3**. Not Done: R1, R2, R3, R43, R44, F1, F16, F17.
 
 | Req | Status | Why not Done |
 |---|---|---|
 | R1, R2, R3 | Planned | no partner assigned: no owners/reviewers in `TEAM.md`, no reviewed pull requests, one author in `git shortlog` |
 | F1 | Partial | four features exist with tests; one owner per feature needs the pair |
 | R43, R44, F16, F17 | Partial | not installed on a physical Android phone (checklist box 13 for both releases); no `docs/screenshot_about_release.png` |
-| F18 | Partial | README for a stranger is done; the demo video `docs/booktrack_demo.webm` lasts 1 min 9 s, the brief asks for 2 minutes |
 
 F12 stays Done with the caveat: the exam suite (25 tests) meets the limit; the full suite is not reliably under 15 s, and the teacher has not said which one counts.
 
@@ -113,3 +112,5 @@ Checked today:
 - `flutter test`: `00:13 +152: All tests passed!`; exam suite: `00:03 +25: All tests passed!` (Flutter's timers).
 - Docs: 47 relative links in the Markdown files resolve; two stale test paths (files merged earlier) fixed; `docs/screenshot_about_release.png` is named only as not done.
 - GitHub: repository page 200; Release v1.0.0 (Milestone) and v1.1.0 (Final Release) public, not drafts, each with three APKs and `SHA256SUMS`; tags `v1.0.0` → `a924698`, `v1.1.0` → `c8b9d4c`; `main` equals `origin/main` before this commit.
+
+**Update (2026-12-15):** the demo video was re-recorded: 1 min 52 s, 85.7 MB, plays to the end; F18 Partial → Done. Final count **Done 55 · Partial 5 · Planned 3**. The video is above GitHub's recommended 50 MiB per file (81.7 MiB) but below the 100 MB hard limit; the earlier 48 MB recording stays in git history.

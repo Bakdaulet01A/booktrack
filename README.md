@@ -6,7 +6,7 @@ Final Project, Mobile Development. Latest version **1.1.0+3** — [GitHub Releas
 
 ## Demo video
 
-[docs/booktrack_demo.webm](docs/booktrack_demo.webm) — screen recording on the Android emulator, 1 min 9 s, WebM (VP9 1080×2400, Vorbis audio), 48 MB. Plays in a web browser (checked in a Chromium-based one); on GitHub use "View raw" to download it.
+[docs/booktrack_demo.webm](docs/booktrack_demo.webm) — screen recording on the Android emulator, 1 min 52 s, WebM (VP9 1080×2400, Vorbis audio), 86 MB: sign in, search, Reading Progress, My Library, Profile, About. Plays in a web browser (checked in a Chromium-based one); on GitHub use "View raw" to download it.
 
 ## Screenshots
 
@@ -91,7 +91,6 @@ bash tool/verify_apk.sh --installed emulator-5554   # what is really installed
 ## Not done yet
 
 - Install on a physical Android phone over mobile data (only the emulator so far).
-- The demo video is 1 min 9 s, not 2 minutes (see F18 in `docs/requirements.md`).
 - iOS is not built (developed on Windows).
 
 ## Docs
