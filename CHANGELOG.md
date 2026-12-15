@@ -2,20 +2,24 @@
 
 All notable changes to BookTrack. Versions follow `pubspec.yaml` (`name+build`).
 
-## [Unreleased] — towards 1.1.0
+## [1.1.0+3] — 2026-12-15
+
+Changes since v1.0.0 (tag `v1.0.0`).
 
 ### Added
-- "Open in Open Library" on Book Details, with a message and the link when no browser opens (R27).
-- After saving Reading Progress, My Library and Book Details confirm what was saved ("Saved: … — N of M pages") from the returned entry (R25).
+- "Open in Open Library" on Book Details opens the book's page in the browser; when no browser opens, a message shows the link (R27). New package `url_launcher` 6.3.3; the Android manifest declares a `<queries>` entry for https links.
+- After saving Reading Progress, My Library and Book Details confirm what was saved ("Saved: The Hobbit — 150 of 310 pages") from the entry the screen returns; Back, discard and a failed save show nothing (R25).
 
-### Docs
-- `docs/trace.md` (a real trace of a planted crash, R38), `docs/decisions.md` (15 decisions, F14), README for a stranger with screenshots (R45, F18), manual checks of R25, R27, R29 and F9 on the emulator.
+### Fixed
+- Offline banners (Explore, My Library): "Retry" was hard to read (contrast 1.45:1 in the light theme, 3.97:1 in the dark theme). It now uses the banner's own text colour from the theme; a test requires at least 4.5:1 in both themes.
 
 ### Quality
 - Tests that answers arriving after a screen is closed are dropped (R12).
-- `tool/rule_mutations.py`: every named rule is broken once and must turn a test red; 17 of 17 do (`docs/rule-tests.md`, R36). Added tests for the 1–5 star range and the `TypeError` path of JSON parsing; the stale-search test now really orders the answers.
-- 150 offline tests.
-- Fast exam suite: `flutter test --no-pub --tags exam test/exam_suite.dart` runs 25 of them (every feature, the auth gate, all 17 named rules) in one isolate, about 6 s, and fails on any network use (F12, `docs/test-suites.md`). `tool/rule_mutations.py --exam` checks the rules against it.
+- `tool/rule_mutations.py`: each of 17 named rules is broken once and must turn a test red; 17 of 17 do (`docs/rule-tests.md`, R36). New tests for the 1–5 star range and the `TypeError` path of JSON parsing; the stale-search test now really orders the answers.
+- 152 offline tests. Fast exam suite `flutter test --no-pub --tags exam test/exam_suite.dart`: 25 of them (every feature, the auth gate, all 17 named rules) in about 6 s, failing on any network use (F12, `docs/test-suites.md`; the full suite is not reliably under 15 s).
+
+### Docs
+- `docs/trace.md` (a real trace of a planted crash, R38), `docs/decisions.md` (15 decisions, F14), README for a stranger with screenshots (R45, F18), manual checks of R25, R27, R29 and F9 on the emulator (`docs/manual-checks.md`).
 
 ## [1.0.0+2] — 2026-12-12
 
