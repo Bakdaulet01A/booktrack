@@ -97,3 +97,28 @@ Screenshot: [18](postman/18_release_v1.0.0_about.png) — About of the installed
 
 Not done: install on a physical Android phone over mobile data (F17).
 
+
+## 2026-12-15 — checks before v1.1.0, emulator, real mode
+
+Reported by Bakdaulet Absatarov. The device is an Android emulator (screenshots 19–22, same frame as screenshot 18); the build type and the exact build were not reported.
+
+| Check | Result |
+|---|---|
+| R25: save Reading Progress of The Hobbit at 150 of 310 pages | My Library shows "Saved: The Hobbit — 150 of 310 pages" |
+| R27: "Open in Open Library" on Book Details | the browser opens the book's Open Library page |
+| R29: sign in, close the app fully, open it again | opens signed in (confirmed by the user; no screenshot) |
+| F9: My Library in airplane mode after a load | keeps The Hobbit (Reading · 150 / 310 pages), shows "Showing the last loaded list. No connection. Check the network and retry." with Retry |
+| F9: network back, Retry | the banner is gone; the book and its progress are kept |
+
+Screenshots:
+
+| # | What it shows | File |
+|---|---|---|
+| 19 | My Library with the SnackBar "Saved: The Hobbit — 150 of 310 pages" | [19](postman/19_r25_saved_progress.png) |
+| 20 | Browser at `openlibrary.org/works/OL27482…` (address cut off in the bar), The Hobbit page | [20](postman/20_r27_external_link.png) |
+| 21 | Airplane mode: My Library with the offline banner, Retry and The Hobbit | [21](postman/21_f9_library_offline.png) |
+| 22 | After Retry online: My Library without the banner, The Hobbit at 150 / 310 pages | [22](postman/22_f9_library_retry.png) |
+
+No tokens or personal data are visible in screenshots 19–22. Seen in screenshot 21: the "Retry" text in the offline banner has low contrast (dark red on teal); not changed in this step.
+
+Still not done: install on a physical Android phone over mobile data (F17, R43, box 13 of the release checklist).
