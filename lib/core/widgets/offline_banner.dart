@@ -41,7 +41,15 @@ class OfflineBanner extends StatelessWidget {
               style: TextStyle(color: scheme.onTertiaryContainer),
             ),
           ),
-          TextButton(onPressed: onRetry, child: const Text('Retry')),
+          TextButton(
+            // The theme's primary is hard to read on tertiaryContainer.
+            style: TextButton.styleFrom(
+              foregroundColor: scheme.onTertiaryContainer,
+              textStyle: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+            onPressed: onRetry,
+            child: const Text('Retry'),
+          ),
         ],
       ),
     );
