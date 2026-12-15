@@ -94,3 +94,22 @@ Still open:
 ## After release v1.1.0 (2026-12-15)
 
 GitHub Release v1.1.0 published and its downloads verified (`docs/release.md`); **F15** Partial → Done. Count: **Done 54 · Partial 6 · Planned 3**. Still open: R1–R3 and F1 (no partner), R43, R44, F16, F17 (physical phone), F18 (2-minute screen recording).
+
+## Final audit before hand-in (2026-12-15)
+
+63 requirements: **Done 54 · Partial 6 · Planned 3**. Not Done: R1, R2, R3, R43, R44, F1, F16, F17, F18.
+
+| Req | Status | Why not Done |
+|---|---|---|
+| R1, R2, R3 | Planned | no partner assigned: no owners/reviewers in `TEAM.md`, no reviewed pull requests, one author in `git shortlog` |
+| F1 | Partial | four features exist with tests; one owner per feature needs the pair |
+| R43, R44, F16, F17 | Partial | not installed on a physical Android phone (checklist box 13 for both releases); no `docs/screenshot_about_release.png` |
+| F18 | Partial | README for a stranger is done; the demo video `docs/booktrack_demo.webm` lasts 1 min 9 s, the brief asks for 2 minutes |
+
+F12 stays Done with the caveat: the exam suite (25 tests) meets the limit; the full suite is not reliably under 15 s, and the teacher has not said which one counts.
+
+Checked today:
+- `flutter analyze` no issues; `dart format` 0 changed (106 files); `tool/check_layers.sh` empty; no `print(` in `lib/`.
+- `flutter test`: `00:13 +152: All tests passed!`; exam suite: `00:03 +25: All tests passed!` (Flutter's timers).
+- Docs: 47 relative links in the Markdown files resolve; two stale test paths (files merged earlier) fixed; `docs/screenshot_about_release.png` is named only as not done.
+- GitHub: repository page 200; Release v1.0.0 (Milestone) and v1.1.0 (Final Release) public, not drafts, each with three APKs and `SHA256SUMS`; tags `v1.0.0` → `a924698`, `v1.1.0` → `c8b9d4c`; `main` equals `origin/main` before this commit.

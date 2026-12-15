@@ -4,6 +4,10 @@ A university student finds a book in the Open Library catalogue, adds it to a pe
 
 Final Project, Mobile Development. Latest version **1.1.0+3** — [GitHub Release v1.1.0 — Final Release](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.1.0); earlier: [v1.0.0 — Milestone](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.0.0). Changes: [CHANGELOG.md](CHANGELOG.md).
 
+## Demo video
+
+[docs/booktrack_demo.webm](docs/booktrack_demo.webm) — screen recording on the Android emulator, 1 min 9 s, WebM (VP9 1080×2400, Vorbis audio), 48 MB. Plays in a web browser (checked in a Chromium-based one); on GitHub use "View raw" to download it.
+
 ## Screenshots
 
 Android emulator, real APIs.
@@ -87,7 +91,7 @@ bash tool/verify_apk.sh --installed emulator-5554   # what is really installed
 ## Not done yet
 
 - Install on a physical Android phone over mobile data (only the emulator so far).
-- The 2-minute screen recording.
+- The demo video is 1 min 9 s, not 2 minutes (see F18 in `docs/requirements.md`).
 - iOS is not built (developed on Windows).
 
 ## Docs

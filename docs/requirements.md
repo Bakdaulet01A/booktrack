@@ -2,7 +2,7 @@
 
 Status legend: **Done** — in code and checked (tests, analyzer); **Partial** — some parts done and checked; **Planned** — not built yet. Statuses change only after a check.
 
-Stage: v1.1.0+3 built, signed, verified, archived and checked on the emulator (2026-12-15, screenshots 23–24); tag `v1.1.0` pushed; GitHub Release v1.1.0 published 2026-12-15 and its downloads verified. Before that: R12, R25, R27, R36, F12 (exam suite) closed in code; R29 and F9 checked on the emulator; R38, F14, R45 documented; not released. Re-audit: `docs/audit-v1.0.0.md`. v1.0.0 published 2026-12-12. No install on a physical phone yet.
+Stage: v1.1.0+3 built, signed, verified, archived and checked on the emulator (2026-12-15, screenshots 23–24); tag `v1.1.0` pushed; GitHub Release v1.1.0 published 2026-12-15 and its downloads verified. Demo video added; final audit: `docs/audit-v1.0.0.md`. Before that: R12, R25, R27, R36, F12 (exam suite) closed in code; R29 and F9 checked on the emulator; R38, F14, R45 documented; not released. Re-audit: `docs/audit-v1.0.0.md`. v1.0.0 published 2026-12-12. No install on a physical phone yet.
 
 R1–R45 apply unchanged (Final Project brief, section 3). Their short titles below are taken from the Lab 2 requirement list as recorded in `lab2/docs/requirements.md`; the Lab 2 brief is the authoritative wording.
 
@@ -79,7 +79,7 @@ R1–R45 apply unchanged (Final Project brief, section 3). Their short titles be
 | F15 | Releases v1.0.0 (week 15) and v1.1.0+ with arm64 APK, CHANGELOG, version bump | v1.0.0 published on GitHub Releases with the arm64 APK, `CHANGELOG.md`, version 1.0.0+2; v1.1.0+3 built, signed and archived with `CHANGELOG.md` and release notes, checked on the emulator (About 1.1.0 (4003), screenshot 23); GitHub Release v1.1.0 "Final Release" published 2026-12-15 with the three APKs (arm64 included) and `SHA256SUMS`; downloads byte-identical to the archive and pass `tool/verify_apk.sh` (`docs/release.md`) | — | Done |
 | F16 | Own applicationId, icon, splash, name; signed; obfuscated; symbols per version; 14-box checklist | own applicationId, icon, adaptive icon, splash, name; signed with own key; obfuscated; symbols per version; checklist 13 of 14 for v1.0.0 and v1.1.0 (`docs/release.md`); box 13 = physical phone | — | Partial |
 | F17 | Installed on a real phone over mobile data; About shows version/mode/env/host; `docs/screenshot_about_release.png` | About shows version, mode, build, environment and hosts — release 1.0.0 (4002) seen on the emulator (`docs/postman/18_release_v1.0.0_about.png`); install on a physical phone over mobile data and `docs/screenshot_about_release.png` not done | — | Partial |
-| F18 | README for a stranger + 2-minute screen recording | README written for a stranger (what it does, install the APK, demo account, run, services, tests, limits); the 2-minute screen recording is not made | — | Partial |
+| F18 | README for a stranger + 2-minute screen recording | README written for a stranger (what it does, install the APK, demo account, run, services, tests, limits); screen recording `docs/booktrack_demo.webm` (2026-12-15): WebM, VP9 1080×2400 + Vorbis, 48.2 MB, **1 min 9 s** (68.7 s from the file header; it plays to the end in the browser, 1:08 / 1:08). Frames seen: login, Book Details, Statistics, Profile in dark mode. The brief asks for a 2-minute recording, and this one is about half that; Partial until the length is accepted or a longer recording is made | — | Partial |
 
 ## API checks in Postman (2026-12-11)
 

@@ -31,4 +31,4 @@ Not mutated here: rules enforced only by layout or platform behaviour (adaptive 
 
 - *Rating from 1 to 5 stars*: no test turned red → added `a rating is from 1 to 5 stars`.
 - *A stale search answer is dropped*: the old test let both answers arrive in order, so it passed even without the check → the test now releases the newer answer first and the older one last.
-- *Wrong JSON types*: the `TypeError` branch of `parseBody` was never reached (the JSON reader throws `FormatException`) → added `test/core/api/parse_test.dart`.
+- *Wrong JSON types*: the `TypeError` branch of `parseBody` was never reached (the JSON reader throws `FormatException`) → added a `parseBody` test (now in `test/core/api/api_client_test.dart`).

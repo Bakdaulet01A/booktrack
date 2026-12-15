@@ -35,7 +35,7 @@ Steps (done by the developer, not by tools):
 
 The first signed v1.0.0 build (21:37) installed on the Pixel 7 emulator (Android 14, x86_64), but sign-in showed "No connection. Check the network and retry." — reported by the developer; `dumpsys package` showed no `android.permission.INTERNET`. Cause: Flutter's template declares INTERNET only in the `debug` and `profile` manifests, and release builds use only `src/main/AndroidManifest.xml`. `aapt2` confirmed that the old APKs list only CAMERA.
 
-- Fix: INTERNET added to `android/app/src/main/AndroidManifest.xml`; `test/platform/android_manifest_test.dart` fails if INTERNET or CAMERA disappears from it.
+- Fix: INTERNET added to `android/app/src/main/AndroidManifest.xml`; a test (now in `test/core/env_test.dart`, group "android manifest") fails if INTERNET or CAMERA disappears from it.
 - The failed build is kept, read-only, in `release_archive/failed/v1.0.0-no-internet/` (with `FAILED.md`) and `release_archive/failed/booktrack-v1.0.0-no-internet.zip`; its original symbols folder is `symbols/1.0.0+2-failed-no-internet/`. Not to be published.
 - The version stays `1.0.0+2`, because the failed build was never published.
 - Lesson: after a change outside Dart code, run `flutter clean` before the release build. A cached build did not write `--split-debug-info` files; `tool/archive_release.sh` stopped on "missing symbols", and the clean rebuild produced them.
