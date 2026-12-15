@@ -90,3 +90,7 @@ Still open:
 | R44, F16 | Partial | box 13 of the release checklist (physical phone) | the developer, with a phone |
 | F15 | Partial | release v1.1.0 (version bump, build, GitHub Release) | the developer, when 1.1.0 is cut |
 | F18 | Partial | the 2-minute screen recording | the developer |
+
+## After release v1.1.0 (2026-12-15)
+
+GitHub Release v1.1.0 published and its downloads verified (`docs/release.md`); **F15** Partial → Done. Count: **Done 54 · Partial 6 · Planned 3**. Still open: R1–R3 and F1 (no partner), R43, R44, F16, F17 (physical phone), F18 (2-minute screen recording).

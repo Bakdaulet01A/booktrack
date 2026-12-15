@@ -140,7 +140,7 @@ bash tool/archive_release.sh 1.1.0+3
 - [x] 11. APKs and debug symbols archived read-only with `SHA256SUMS`.
 - [x] 12. No secrets in git: `key.properties` and `*.jks` ignored (re-checked below).
 - [ ] 13. Installed on a real Android phone over mobile data — not done.
-- [ ] 14. Tag `v1.1.0` and push — done 2026-12-15 (see below); the GitHub Release is published by the developer on the website, not recorded here yet.
+- [x] 14. Tag `v1.1.0` pushed, GitHub Release v1.1.0 published with the three APKs and `SHA256SUMS` — 2026-12-15 (see below).
 
 ## Emulator check of v1.1.0 (2026-12-15)
 
@@ -149,3 +149,11 @@ The archived x86_64 APK, installed on the Android emulator, passed `tool/verify_
 ## Files to attach to the GitHub Release v1.1.0
 
 From `release_archive/v1.1.0/`: `apk/booktrack-v1.1.0-arm64-v8a-release.apk`, `apk/booktrack-v1.1.0-armeabi-v7a-release.apk`, `apk/booktrack-v1.1.0-x86_64-release.apk`, `SHA256SUMS`. Release text: `docs/release-notes-v1.1.0.md`. Not to attach: `symbols/`, the keystore, `key.properties`.
+
+## Published v1.1.0 (2026-12-15)
+
+https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.1.0 — "BookTrack v1.1.0 — Final Release", published by the developer, not a draft or pre-release, tag `v1.1.0` → `c8b9d4c`. Assets: the three APKs and `SHA256SUMS` from `release_archive/v1.1.0` (plus GitHub's two source archives). Debug symbols, keystore and `key.properties` are not published.
+
+Checked 2026-12-15: the page answers 200; every asset downloads; the downloaded `SHA256SUMS` and the three APKs are byte-identical to the archive; `sha256sum -c` passes; `tool/verify_apk.sh` passes on each downloaded APK (not debuggable, INTERNET, CAMERA, BookTrack key, ENV=prod; version codes 1003 / 2003 / 4003, versionName 1.1.0). Release v1.0.0 still lists its four assets and tag `v1.0.0` still points to `a924698`.
+
+Open: checklist box 13 (physical phone) for both releases.

@@ -4,7 +4,7 @@ All notable changes to BookTrack. Versions follow `pubspec.yaml` (`name+build`).
 
 ## [1.1.0+3] — 2026-12-15
 
-Changes since v1.0.0 (tag `v1.0.0`).
+Published as [GitHub Release v1.1.0 — Final Release](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.1.0). Changes since v1.0.0 (tag `v1.0.0`).
 
 ### Added
 - "Open in Open Library" on Book Details opens the book's page in the browser; when no browser opens, a message shows the link (R27). New package `url_launcher` 6.3.3; the Android manifest declares a `<queries>` entry for https links.

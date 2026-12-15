@@ -2,7 +2,7 @@
 
 A university student finds a book in the Open Library catalogue, adds it to a personal library and tracks how many pages are read until it is finished.
 
-Final Project, Mobile Development. Released version **1.0.0+2** — [GitHub Release v1.0.0 — Milestone](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.0.0). Version **1.1.0+3** is built and archived but not published yet; its changes are in [CHANGELOG.md](CHANGELOG.md) and [docs/release-notes-v1.1.0.md](docs/release-notes-v1.1.0.md).
+Final Project, Mobile Development. Latest version **1.1.0+3** — [GitHub Release v1.1.0 — Final Release](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.1.0); earlier: [v1.0.0 — Milestone](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.0.0). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Screenshots
 
@@ -22,7 +22,7 @@ Android emulator, real APIs.
 
 ## Install the APK
 
-From the [v1.0.0 release](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.0.0) download `booktrack-v1.0.0-arm64-v8a-release.apk` (most phones), check it against `SHA256SUMS`, and install it with Android's "install unknown apps" allowed. Demo account (public DummyJSON user): `emilys` / `emilyspass`.
+From the [v1.1.0 release](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.1.0) download `booktrack-v1.1.0-arm64-v8a-release.apk` (most phones), check it against `SHA256SUMS`, and install it with Android's "install unknown apps" allowed. Demo account (public DummyJSON user): `emilys` / `emilyspass`.
 
 ## Run from source
 
