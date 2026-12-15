@@ -30,10 +30,11 @@ Whole command time, `Measure-Command`, 2026-12-14, Windows 11, Intel Core i5-124
 flutter test
 ```
 
-150 tests in 28 files; each file is compiled and started in its own isolate, which is where most of the time goes.
+152 tests in 29 files (150 until 2026-12-14; the offline-banner contrast test added two); each file is compiled and started in its own isolate, which is where most of the time goes.
 
 | Date | Runs | Wall time | Flutter's own timer |
 |---|---|---|---|
+| 2026-12-15 (release check, right after `flutter analyze`, 152 tests) | 1 | not measured | 00:26, 152 passed |
 | 2026-12-14 (network blocked as above, `--no-pub`) | 3 | 12.3 s, 12.5 s, 12.6 s | 00:08–00:09, 150 passed |
 | 2026-12-13 | 7 | 13.9–17.7 s | 00:08–00:12, 150 passed |
 

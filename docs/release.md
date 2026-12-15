@@ -109,3 +109,35 @@ Checked 2026-12-13: the page answers 200; every asset downloads; the downloaded 
 ## Not done yet
 
 - Checklist box 13 (physical phone).
+
+## Release v1.1.0 (built 2026-12-15, not published)
+
+Command, after `flutter clean` (see the lesson above):
+
+```
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbols/1.1.0+3 --dart-define-from-file=env/prod.json
+bash tool/archive_release.sh 1.1.0+3
+```
+
+- Same keystore and applicationId as v1.0.0; versionName 1.1.0, versionCode 1003 / 2003 / 4003; minSdk 24, targetSdk and compileSdk 36; label BookTrack (`aapt2`).
+- `tool/verify_apk.sh` on all three APKs: not debuggable, INTERNET, CAMERA (check added to the script in this release), signed with the BookTrack key, ENV=prod compiled in. `apksigner verify`: verifies, v2 scheme, one signer.
+- The build warned that the ELF contains DWARF debugging information. Checked: `libapp.so` inside the APK has no `.debug_*` sections; they are only in the split symbol files, as intended.
+- Archive (ignored by git, read-only): `release_archive/v1.1.0/` (`apk/`, `symbols/`, `SHA256SUMS`) and `release_archive/booktrack-v1.1.0.zip`. `SHA256SUMS` re-checked. After archiving, `release_archive/v1.0.0/SHA256SUMS` still verifies and `booktrack-v1.0.0.zip` has the same hash, so v1.0.0 is unchanged; tag `v1.0.0` still points to `a924698`.
+- Release notes: `docs/release-notes-v1.1.0.md`.
+
+## Release checklist v1.1.0 (14 boxes)
+
+- [x] 1. Version `1.1.0+3` in `pubspec.yaml`.
+- [x] 2. `CHANGELOG.md` entry for 1.1.0 (changes since v1.0.0).
+- [x] 3. `flutter analyze`: No issues found.
+- [x] 4. `dart format .`: 0 changed (106 files).
+- [x] 5. `bash tool/check_layers.sh`: empty.
+- [x] 6. `flutter test`: 152 passed offline (runner 00:26 in this run, not under 15 s); exam suite `00:05 +25` (F12 is met by the exam suite only; see `docs/test-suites.md`).
+- [x] 7. Own icon, adaptive icon, splash, display name BookTrack — unchanged since v1.0.0, built into the APK.
+- [x] 8. Release built with `env/prod.json`, `--obfuscate`, `--split-debug-info`, `--split-per-abi`.
+- [x] 9. Signed with BookTrack's own keystore; `apksigner` verifies; certificate matches; `tool/verify_apk.sh` passes.
+- [x] 10. applicationId, versionName, versionCode and permissions (INTERNET, CAMERA) checked with `aapt2`.
+- [x] 11. APKs and debug symbols archived read-only with `SHA256SUMS`.
+- [x] 12. No secrets in git: `key.properties` and `*.jks` ignored (re-checked below).
+- [ ] 13. Installed on a real Android phone over mobile data — not done.
+- [ ] 14. Tag `v1.1.0`, push, GitHub Release — not done; waits for the developer's emulator check of these APKs.

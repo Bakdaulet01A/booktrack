@@ -2,7 +2,7 @@
 
 A university student finds a book in the Open Library catalogue, adds it to a personal library and tracks how many pages are read until it is finished.
 
-Final Project, Mobile Development. Released version **1.0.0+2** — [GitHub Release v1.0.0 — Milestone](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.0.0). Work towards 1.1.0 is listed under "Unreleased" in [CHANGELOG.md](CHANGELOG.md).
+Final Project, Mobile Development. Released version **1.0.0+2** — [GitHub Release v1.0.0 — Milestone](https://github.com/Bakdaulet01A/booktrack/releases/tag/v1.0.0). Version **1.1.0+3** is built and archived but not published yet; its changes are in [CHANGELOG.md](CHANGELOG.md) and [docs/release-notes-v1.1.0.md](docs/release-notes-v1.1.0.md).
 
 ## Screenshots
 
@@ -47,12 +47,12 @@ In fake mode the Explore queries `offline` and `error` fail on purpose to show t
 ```
 flutter analyze
 dart format --output=none --set-exit-if-changed .
-flutter test                         # 150 tests, offline
+flutter test                         # 152 tests, offline
 bash tool/check_layers.sh            # prints nothing when the layers are respected
 python -I tool/rule_mutations.py     # each of 17 named rules must turn a test red (about 5 min)
 ```
 
-Fast exam suite (25 of the 150 tests: every feature, the auth gate and all 17 named rules; about 6 s, no network), in Windows PowerShell:
+Fast exam suite (25 of the 152 tests: every feature, the auth gate and all 17 named rules; about 6 s, no network), in Windows PowerShell:
 
 ```powershell
 flutter test --no-pub --tags exam test/exam_suite.dart
@@ -78,8 +78,9 @@ Bakdaulet Absatarov ([Bakdaulet01A](https://github.com/Bakdaulet01A)) — all co
 Signed with BookTrack's own keystore (outside git, `android/key.properties` ignored). Steps, verification and the 14-box checklist: [docs/release.md](docs/release.md).
 
 ```
-flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbols/1.0.0+2 --dart-define-from-file=env/prod.json
-bash tool/archive_release.sh 1.0.0+2
+flutter clean
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbols/1.1.0+3 --dart-define-from-file=env/prod.json
+bash tool/archive_release.sh 1.1.0+3
 bash tool/verify_apk.sh --installed emulator-5554   # what is really installed
 ```
 
