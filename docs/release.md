@@ -110,7 +110,7 @@ Checked 2026-12-13: the page answers 200; every asset downloads; the downloaded 
 
 - Checklist box 13 (physical phone).
 
-## Release v1.1.0 (built 2026-12-15, not published)
+## Release v1.1.0 (built 2026-12-15)
 
 Command, after `flutter clean` (see the lesson above):
 
@@ -140,4 +140,12 @@ bash tool/archive_release.sh 1.1.0+3
 - [x] 11. APKs and debug symbols archived read-only with `SHA256SUMS`.
 - [x] 12. No secrets in git: `key.properties` and `*.jks` ignored (re-checked below).
 - [ ] 13. Installed on a real Android phone over mobile data — not done.
-- [ ] 14. Tag `v1.1.0`, push, GitHub Release — not done; waits for the developer's emulator check of these APKs.
+- [ ] 14. Tag `v1.1.0` and push — done 2026-12-15 (see below); the GitHub Release is published by the developer on the website, not recorded here yet.
+
+## Emulator check of v1.1.0 (2026-12-15)
+
+The archived x86_64 APK, installed on the Android emulator, passed `tool/verify_apk.sh --installed` (all five checks) and showed About 1.1.0 (4003), real APIs, release, prod (screenshot 23); sign-in works; My Library offline keeps the book and progress with a readable Retry (screenshot 24) — reported by the developer, see `docs/manual-checks.md`.
+
+## Files to attach to the GitHub Release v1.1.0
+
+From `release_archive/v1.1.0/`: `apk/booktrack-v1.1.0-arm64-v8a-release.apk`, `apk/booktrack-v1.1.0-armeabi-v7a-release.apk`, `apk/booktrack-v1.1.0-x86_64-release.apk`, `SHA256SUMS`. Release text: `docs/release-notes-v1.1.0.md`. Not to attach: `symbols/`, the keystore, `key.properties`.

@@ -122,3 +122,25 @@ Screenshots:
 No tokens or personal data are visible in screenshots 19–22. Seen in screenshot 21: the "Retry" text in the offline banner has low contrast (dark red on teal); not changed in this step.
 
 Still not done: install on a physical Android phone over mobile data (F17, R43, box 13 of the release checklist).
+
+## 2026-12-15 — release v1.1.0 (archived x86_64 APK), Android emulator
+
+Reported by Bakdaulet Absatarov:
+
+| Check | Result |
+|---|---|
+| Install `release_archive/v1.1.0/apk/booktrack-v1.1.0-x86_64-release.apk` | installed |
+| `bash tool/verify_apk.sh --installed emulator-5554` | all five checks ok (not debuggable, INTERNET, CAMERA, BookTrack key, ENV=prod) |
+| About | 1.1.0 (4003), real APIs, release, prod, the three correct hosts |
+| Sign in (DummyJSON) | works |
+| Retry on the offline banner | readable (checked by eye) |
+| My Library in airplane mode | keeps The Hobbit and its progress, banner with Retry |
+
+Screenshots:
+
+| # | What it shows | File |
+|---|---|---|
+| 23 | About of the installed release: Version 1.1.0 (4003), Mode real APIs, Build release, Environment prod, hosts openlibrary.org, the MockAPI project, dummyjson.com | [23](postman/23_release_v1.1.0_about.png) |
+| 24 | Airplane mode, light theme: My Library keeps The Hobbit (Reading · 150 / 310 pages); the banner's "Retry" is light text on teal, readable | [24](postman/24_release_v1.1.0_offline_retry.png) |
+
+No tokens visible. The dark theme is covered by the contrast test only; no dark-theme screenshot. Not done: install on a physical Android phone over mobile data.
