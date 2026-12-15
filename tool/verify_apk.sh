@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks that an APK is a real BookTrack release build:
 #   not debuggable, signed with the BookTrack certificate (not Android Debug),
-#   INTERNET declared, and the env file compiled in (ENV=prod by default).
+#   INTERNET and CAMERA declared, and the env file compiled in (ENV=prod by default).
 # Usage:
 #   bash tool/verify_apk.sh path/to/app.apk [expected-env]
 #   bash tool/verify_apk.sh --installed [device-serial] [expected-env]
@@ -36,6 +36,7 @@ echo "$badging" | grep -oE "^package: name='[^']+' versionCode='[0-9]+' versionN
 echo "sha256 $(sha256sum "$apk" | cut -c1-64)"
 if echo "$badging" | grep -q application-debuggable; then bad "debuggable (debug build)"; else ok "not debuggable"; fi
 if echo "$badging" | grep -q "name='android.permission.INTERNET'"; then ok "INTERNET"; else bad "no INTERNET"; fi
+if echo "$badging" | grep -q "name='android.permission.CAMERA'"; then ok "CAMERA"; else bad "no CAMERA"; fi
 
 certs=$("$BT/apksigner.bat" verify --print-certs "$apk" 2>/dev/null || "$BT/apksigner" verify --print-certs "$apk" 2>/dev/null)
 digest=$(echo "$certs" | grep -m1 "certificate SHA-256" | awk '{print $NF}')
